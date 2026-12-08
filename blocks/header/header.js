@@ -115,17 +115,21 @@ export default async function decorate(block) {
     brandLink.closest('.button-container').className = '';
   }
 
-  // pixel prism mark; decorative, the "Prism" link text stays the accessible name
+  // pixel P mark (the mark is the P of "Prism"); the authored link text stays as the
+  // accessible name but is visually hidden so the P is not repeated
   const brandAnchor = navBrand.querySelector('a');
   if (brandAnchor && !brandAnchor.querySelector('img')) {
     const mark = document.createElement('img');
     mark.src = `${window.hlx.codeBasePath}/icons/prism.svg`;
     mark.alt = '';
-    mark.width = 32;
-    mark.height = 24;
+    mark.width = 20;
+    mark.height = 28;
     mark.className = 'brand-mark';
+    const name = document.createElement('span');
+    name.className = 'brand-name';
+    name.textContent = brandAnchor.textContent.trim();
     brandAnchor.classList.add('brand-link');
-    brandAnchor.prepend(mark);
+    brandAnchor.replaceChildren(mark, name);
   }
 
   const navSections = nav.querySelector('.nav-sections');

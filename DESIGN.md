@@ -298,4 +298,5 @@ Shadows: only one was found, `0 2px 12px rgba(10,10,10,.14)`, on the game pad bu
 - `--radius` in `base.css` is `0`. The reference's 26px token has no verified usage, and buttons and cards are square.
 - Body-level muted text uses `--muted-foreground: #6b6b6b` for AA contrast. The `#8b8b8b` value is `--muted-label`, used only for mono eyebrow labels.
 - `blocks/hero` no longer uses the shader canvas. It uses the stepped `heroLine`, `heroIn` and `lineGrowX/Y` animations.
+- Logo: "Spectrum P", a P built from square pixels on a 5x7 grid (green `#165823` stem, pink `#FF788D` bowl, no outline). Files in `icons/` and the repo root, full kit and rules in `brand/BRAND.md`. The header shows the mark; the nav link text is visually hidden but remains the accessible name. Its hover is the only logo motion (`steps(5)`, reduced-motion safe). The reference's `wSpin` logo spin is still not used.
 - Scroll reveal is `initReveal` in `scripts/scripts.js` and the `.reveal` rules in `styles/portfolio.css`. Content already in view is never hidden.

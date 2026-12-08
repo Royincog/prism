@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" width="5" height="7" shape-rendering="crispEdges" role="img" aria-label="Prism">
+  <title>Prism</title>
+  <rect x="0" y="0" width="1" height="1" fill="#165823"/>
+  <rect x="1" y="0" width="1" height="1" fill="#FF788D"/>
+  <rect x="2" y="0" width="1" height="1" fill="#FF788D"/>
+  <rect x="3" y="0" width="1" height="1" fill="#FF788D"/>
+  <rect x="0" y="1" width="1" height="1" fill="#165823"/>
+  <rect x="4" y="1" width="1" height="1" fill="#FF788D"/>
+  <rect x="0" y="2" width="1" height="1" fill="#165823"/>
+  <rect x="4" y="2" width="1" height="1" fill="#FF788D"/>
+  <rect x="0" y="3" width="1" height="1" fill="#165823"/>
+  <rect x="1" y="3" width="1" height="1" fill="#FF788D"/>
+  <rect x="2" y="3" width="1" height="1" fill="#FF788D"/>
+  <rect x="3" y="3" width="1" height="1" fill="#FF788D"/>
+  <rect x="0" y="4" width="1" height="1" fill="#165823"/>
+  <rect x="0" y="5" width="1" height="1" fill="#165823"/>
+  <rect x="0" y="6" width="1" height="1" fill="#165823"/>
+</svg>
