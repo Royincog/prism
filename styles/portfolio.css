@@ -164,7 +164,7 @@ main .section.cta p a:any-link:not(.button) {
   }
 }
 
-/* the hero is excluded on purpose: its pixel field and entrance run for everyone (DESIGN.md §6) */
+/* the hero is excluded on purpose: its pixel field and cursor trail run for everyone; its own entrance rules live in hero.css (DESIGN.md §6) */
 @media (prefers-reduced-motion: reduce) {
   *:not(.hero, .hero *),
   *:not(.hero, .hero *)::before,

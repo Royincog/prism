@@ -242,7 +242,7 @@
   }
 }
 
-/* load animation — runs for everyone, regardless of prefers-reduced-motion (DESIGN.md §6) */
+/* load animation — plays unless the visitor prefers reduced motion (the pixel field itself always runs) */
 .hero.hero-ready .hero-ln > span {
   animation: hero-line var(--dur-hero) steps(6) calc(0.1s + var(--i, 0) * 0.11s) both;
 }
@@ -280,6 +280,34 @@
 
   .hero.hero-ready .hero-col::before {
     animation: hero-line-y 0.85s var(--ease-out-expo) 0.42s both;
+  }
+}
+
+/* reduced motion: show the settled hero immediately, like the reference */
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero-ready .hero-ln > span,
+  .hero.hero-ready .hero-tl > span {
+    animation: none;
+    transform: none;
+  }
+
+  .hero.hero-ready .hero-head::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .hero.hero-ready .hero-foot,
+  .hero.hero-ready .hero-skills,
+  .hero.hero-ready .hero-actions {
+    animation: none;
+    opacity: 1;
+  }
+
+  @media (width >= 900px) {
+    .hero.hero-ready .hero-col::before {
+      animation: none;
+      transform: scaleY(1);
+    }
   }
 }
 
