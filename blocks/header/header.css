@@ -206,6 +206,43 @@ header nav .nav-brand img {
   display: block;
 }
 
+header .nav-brand a.brand-link {
+  display: inline-flex;
+  align-items: center;
+
+  /* 50px wide tap target around the 42px mark, layout unchanged */
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+
+header nav .nav-brand img.brand-mark {
+  /* 14x14 pixel grid at 3px per pixel */
+  width: 42px;
+  height: 42px;
+  image-rendering: pixelated;
+}
+
+/* visually hidden, still announced */
+header .nav-brand .brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the mark steps in with the page, like the hero reveal */
+@media (prefers-reduced-motion: no-preference) {
+  header .nav-brand a.brand-link:hover .brand-mark {
+    animation: mark-step 0.5s steps(5);
+  }
+}
+
+@keyframes mark-step {
+  50% { transform: translateY(-2px); }
+}
+
 /* sections */
 header nav .nav-sections {
   grid-area: sections;
