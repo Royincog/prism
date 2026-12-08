@@ -1,30 +1,36 @@
-/* Project cards — surface step, 12px insets, one accent on the linked title */
+/* Work cards — flat, hairline-ruled, medium-weight title, ink-2 body (DESIGN.md §3) */
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
 }
 
 .cards > ul > li {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--card);
+  position: relative;
   overflow: hidden;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border-bottom: 1px solid var(--line);
+  background-color: transparent;
+  transition: background-color var(--dur-ui);
+}
+
+@media (width >= 681px) {
+  .cards > ul > li + li {
+    border-left: 1px solid var(--line);
+  }
 }
 
 .cards > ul > li:hover {
-  background-color: var(--surface-elevated);
-  border-color: var(--border);
+  background-color: var(--paper);
 }
 
 .cards .cards-card-body {
   margin: 0;
-  padding: 12px 16px 16px;
-  color: var(--foreground);
+  padding: calc(var(--cell) * 2) var(--cell) calc(var(--cell) * 2.5);
+  color: var(--ink);
 }
 
 .cards .cards-card-body > :first-child {
@@ -39,18 +45,21 @@
 .cards .cards-card-body h3,
 .cards .cards-card-body h4,
 .cards .cards-card-body strong {
-  font-size: var(--body-font-size-m);
-  font-weight: 700;
-  line-height: 1.333;
-  color: var(--foreground);
-  margin: 0 0 4px;
+  display: block;
+  margin: 0 0 var(--cell);
+  font-size: var(--fs-card-title);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--ls-card-title);
+  color: var(--ink);
 }
 
 .cards .cards-card-body p {
-  font-size: var(--body-font-size-s);
-  line-height: 1.333;
-  color: var(--muted-foreground);
+  max-width: var(--readw);
   margin: 0;
+  font-size: var(--fs-card-body);
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
 .cards .cards-card-body a:any-link {
@@ -59,12 +68,12 @@
 }
 
 .cards .cards-card-body a:any-link:hover {
-  color: var(--link-color);
+  color: var(--hover-blue);
 }
 
 .cards .cards-card-image {
   line-height: 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   background-color: var(--background-color);
 }
 

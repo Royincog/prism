@@ -6,40 +6,26 @@ main .section.highlight {
 }
 
 a.button.primary,
-button.button.primary {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  font-weight: 700;
-  border-radius: 9999px;
-  min-height: 36px;
-  padding: 0 16px;
+button.button.primary,
+a.button.accent,
+button.button.accent {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+  border-radius: 0;
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--primary-hover);
-  background-color: var(--primary-hover);
-  color: var(--primary-foreground);
-}
-
-a.button.accent,
-button.button.accent {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  font-weight: 700;
-  border-radius: 9999px;
-}
-
+button.button.primary:focus-visible,
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--primary-hover);
-  background-color: var(--primary-hover);
+  border-color: var(--hover-blue);
+  background-color: var(--hover-blue);
+  color: var(--paper);
 }
 
 a:any-link:focus-visible,
@@ -48,20 +34,42 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: #fff;
 }
 
 main .default-content-wrapper {
-  max-width: 600px;
+  max-width: var(--maxw);
+}
+
+/* scroll reveal — content stays visible without JS or when motion is reduced */
+@media (prefers-reduced-motion: no-preference) {
+  main .reveal {
+    transition: opacity var(--dur-reveal) steps(6), transform var(--dur-reveal) steps(6);
+  }
+
+  main .reveal:not(.in) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  main .reveal,
+  main .reveal:not(.in) {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -1,4 +1,4 @@
-/* header and nav layout — X-minimal: hairline chrome, pill hovers, system type */
+/* header and nav layout — hairline chrome, square controls, DESIGN.md tokens */
 header .nav-wrapper {
   background-color: var(--background-color);
   border-bottom: 1px solid var(--border);
@@ -58,11 +58,14 @@ header nav p {
 header nav a:any-link {
   color: var(--foreground);
   text-decoration: none;
-  border-radius: 9999px;
+  border-radius: 0;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 header .nav-brand a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 8px 0;
 }
 
@@ -77,14 +80,14 @@ header nav a:any-link:focus-visible {
 
 header nav .nav-tools a:any-link {
   padding: 8px 16px;
-  font-weight: 500;
-  border-radius: 9999px;
+  font-weight: 400;
+  border-radius: 0;
 }
 
 header nav .nav-sections a:any-link {
   display: inline-block;
   padding: 8px 16px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 header nav .nav-sections a:any-link:hover,
@@ -100,7 +103,7 @@ header nav .nav-hamburger {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: 0;
 }
 
 header nav .nav-hamburger:hover {
@@ -189,16 +192,17 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
+  flex: 0 0 auto;
   font-size: var(--body-font-size-m);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.333;
   letter-spacing: -0.01em;
 }
 
 header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
   display: block;
 }
 
@@ -225,7 +229,7 @@ header nav .nav-sections ul {
 }
 
 header nav .nav-sections ul > li {
-  font-weight: 500;
+  font-weight: 400;
   margin: 4px 0;
 }
 
@@ -234,9 +238,9 @@ header nav .nav-sections .nav-drop > button {
   display: inline-block;
   position: relative;
   padding: 8px 28px 8px 16px;
-  border-radius: 9999px;
+  border-radius: 0;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 400;
   font-size: inherit;
   line-height: 1.333;
 }
@@ -352,7 +356,7 @@ header nav .nav-tools a:any-link:hover {
 
 header nav .nav-tools a.button:any-link,
 header nav .nav-tools a.button.primary:any-link {
-  font-weight: 700;
+  font-weight: 400;
   background-color: var(--primary);
   color: var(--primary-foreground);
 }

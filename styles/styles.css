@@ -13,40 +13,89 @@
 @import url('./base.css');
 
 :root {
-  /* EDS bridge → base.css (measured x.com + DESIGN.md) */
+  /* DESIGN.md tokens — color */
+  --paper: #fff;
+  --ink: #0a0a0a;
+  --ink-2: #2a2a2a;
+  --muted-label: #8b8b8b;
+  --line: rgb(10 10 10 / 12%);
+  --line-2: rgb(10 10 10 / 6%);
+  --hover-blue: #3b5bd9;
+  --red: #e0492a;
+  --neon: #d8ff00;
+  --ink-a45: rgb(10 10 10 / 45%);
+  --paper-a86: rgb(255 255 255 / 86%);
+
+  /* DESIGN.md tokens — type */
+  --font-display: var(--font-sans);
+  --fs-h1: 32px;
+  --fs-h2: 26px;
+  --fs-lead: 16px;
+  --fs-card-title: 24px;
+  --fs-body-lg: 16.56px;
+  --fs-body: 16px;
+  --fs-card-body: 14.5px;
+  --fs-mono-label: 10px;
+  --ls-h1: -0.035em;
+  --ls-h2: -0.02em;
+  --ls-card-title: -0.02em;
+  --ls-btn: -0.01em;
+  --ls-mono-label: 0.18em;
+  --ls-mono-link: 0.13em;
+
+  /* DESIGN.md tokens — layout */
+  --cell: 14px;
+  --gutter: 28px;
+  --maxw: 1176px;
+  --readw: 34ch;
+  --section-pad-y: 56px;
+  --section-pad-y-ed: 126px;
+  --section-pad-y-cta: 98px;
+
+  /* DESIGN.md tokens — motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --step-reveal: steps(6);
+  --dur-fast: 0.15s;
+  --dur-ui: 0.2s;
+  --dur-base: 0.3s;
+  --dur-slow: 0.5s;
+  --dur-reveal: 0.8s;
+  --dur-hero: 0.9s;
+
+  /* EDS bridge → base.css */
   --background-color: var(--background);
   --light-color: var(--card);
   --dark-color: var(--surface-elevated);
-  --text-color: var(--foreground);
-  --link-color: var(--primary);
-  --link-hover-color: var(--primary-hover);
+  --text-color: var(--ink);
+  --link-color: var(--ink);
+  --link-hover-color: var(--hover-blue);
   --body-font-family: var(--font-sans);
   --heading-font-family: var(--font-sans);
 
-  /* body sizes — DESIGN.md type scale (mobile) */
-  --body-font-size-m: 15px;
-  --body-font-size-s: 13px;
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
   --body-font-size-xs: 12px;
-  --heading-font-size-xxl: 31px;
-  --heading-font-size-xl: 23px;
+  --heading-font-size-xxl: var(--fs-h1);
+  --heading-font-size-xl: var(--fs-h2);
   --heading-font-size-l: 20px;
   --heading-font-size-m: 17px;
   --heading-font-size-s: 15px;
   --heading-font-size-xs: 13px;
-  --nav-height: 53px;
+  --nav-height: 56px;
 }
 
-@media (width >= 900px) {
+@media (width >= 681px) {
   :root {
-    --body-font-size-m: 15px;
-    --body-font-size-s: 13px;
-    --body-font-size-xs: 12px;
-    --heading-font-size-xxl: 36px;
-    --heading-font-size-xl: 28px;
-    --heading-font-size-l: 23px;
-    --heading-font-size-m: 20px;
-    --heading-font-size-s: 17px;
-    --heading-font-size-xs: 15px;
+    --gutter: 56px;
+    --fs-h1: 74.88px;
+    --fs-h2: 46px;
+    --fs-lead: 20px;
+    --fs-card-title: 30px;
+    --section-pad-y: 98px;
+    --section-pad-y-cta: 168px;
+    --body-font-size-m: 16px;
     --nav-height: 64px;
   }
 }
@@ -58,7 +107,8 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.333;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.appear {
@@ -88,13 +138,24 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: 0.92;
+  letter-spacing: var(--ls-h1);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.06;
+  letter-spacing: var(--ls-h2);
+}
+
 h3 { font-size: var(--heading-font-size-l); }
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
@@ -124,7 +185,7 @@ pre {
 }
 
 main > div {
-  margin: 40px 16px;
+  margin: 40px var(--gutter);
 }
 
 input,
@@ -143,7 +204,6 @@ a:any-link {
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
 }
 
 /* buttons */
@@ -159,12 +219,15 @@ button.button {
   justify-content: center;
   max-width: 100%;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 16px 36px;
   font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: var(--ls-btn);
+  line-height: 1.5;
+  transition: background-color var(--dur-ui), border-color var(--dur-ui), transform var(--dur-ui);
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
@@ -189,9 +252,10 @@ a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--hover-blue);
+  background-color: var(--hover-blue);
+  color: var(--paper);
+  transform: translateY(-2px);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -216,9 +280,9 @@ a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--hover-blue);
+  background-color: transparent;
+  color: var(--hover-blue);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -278,23 +342,26 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-pad-y) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--maxw);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 main > .section:first-of-type {
-  margin-top: 0;
+  padding-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
-  }
+main > .section > div > p,
+main > .section .default-content-wrapper > p {
+  max-width: var(--readw);
+  font-size: var(--fs-body-lg);
+  line-height: 1.62;
+  color: var(--ink-2);
 }
 
 /* section metadata */
@@ -302,5 +369,7 @@ main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
-  padding: 40px 0;
+  padding: var(--section-pad-y) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }

@@ -1,80 +1,76 @@
-/* Prism design tokens — light default (X-minimal); dark via .dark on html, body, or a section */
+/* Prism design tokens — craft.wild.as visual language (see DESIGN.md).
+   Legacy token names are kept so existing blocks inherit the new palette. */
 
 :root {
-  --card: #f7f9f9;
-  --ring: #1da1f2;
-  --input: #f7f9fa;
-  --muted: #e5e5e6;
-  --accent: #e3ecf6;
-  --border: #eff3f4;
-  --radius: 16px;
-  --chart-1: #1e9df1;
-  --chart-2: #00b87a;
-  --chart-3: #f7b928;
-  --chart-4: #17bf63;
-  --chart-5: #e0245e;
+  --card: #fafafa;
+  --ring: #0a0a0a;
+  --input: #fff;
+  --muted: #ececec;
+  --accent: #d8ff00;
+  --border: rgb(10 10 10 / 12%);
+  --radius: 0;
+  --chart-1: #3b5bd9;
+  --chart-2: #6c4cf1;
+  --chart-3: #f5c518;
+  --chart-4: #1c2541;
+  --chart-5: #e0492a;
   --popover: #fff;
-  --primary: #1d9bf0;
-  --sidebar: #f7f8f8;
-  --font-mono: ui-monospace, "Menlo", monospace;
-  --font-sans: -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif;
-  --secondary: #0f1419;
+  --primary: #0a0a0a;
+  --sidebar: #fafafa;
+  --font-mono: sfmono-regular, ui-monospace, menlo, consolas, monospace;
+  --font-sans: sneak, "Helvetica Neue", helvetica, arial, sans-serif;
+  --secondary: #0a0a0a;
   --background: #fff;
-  --font-serif: "Georgia", serif;
-  --foreground: #0f1419;
-  --destructive: #f4212e;
-  --shadow-blur: 0px;
-  --shadow-color: rgb(29 161 242 / 15%);
-  --sidebar-ring: #1da1f2;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0;
-  --sidebar-accent: #e3ecf6;
-  --sidebar-border: #e1e8ed;
-  --card-foreground: #0f1419;
-  --shadow-offset-x: 0px;
+  --font-serif: georgia, serif;
+  --foreground: #0a0a0a;
+  --destructive: #e0492a;
+  --shadow-blur: 12px;
+  --shadow-color: rgb(10 10 10 / 14%);
+  --shadow-spread: 0;
+  --shadow-opacity: 1;
+  --sidebar-ring: #0a0a0a;
+  --sidebar-accent: #ececec;
+  --sidebar-border: rgb(10 10 10 / 12%);
+  --card-foreground: #0a0a0a;
+  --shadow-offset-x: 0;
   --shadow-offset-y: 2px;
-  --sidebar-primary: #1e9df1;
-  --muted-foreground: #536471;
-  --accent-foreground: #1e9df1;
-  --popover-foreground: #0f1419;
+  --sidebar-primary: #0a0a0a;
+
+  /* #6b6b6b keeps 5:1 on white; DESIGN.md --muted (#8b8b8b) is decorative only */
+  --muted-foreground: #6b6b6b;
+  --accent-foreground: #3b5bd9;
+  --popover-foreground: #0a0a0a;
   --primary-foreground: #fff;
-  --sidebar-foreground: #0f1419;
+  --sidebar-foreground: #0a0a0a;
   --secondary-foreground: #fff;
   --destructive-foreground: #fff;
-  --sidebar-accent-foreground: #1e9df1;
+  --sidebar-accent-foreground: #0a0a0a;
   --sidebar-primary-foreground: #fff;
-  --surface-elevated: #eff3f4;
-  --text-secondary: #536471;
-  --primary-hover: #1a8cd8;
+  --surface-elevated: #ececec;
+  --text-secondary: #2a2a2a;
+  --primary-hover: #3b5bd9;
 
   color-scheme: light;
 }
 
 .dark {
-  --card: #16181c;
-  --ring: #1d9bf0;
+  --card: #141414;
+  --ring: #fff;
   --input: #000;
-  --muted: #181818;
-  --accent: #061622;
-  --border: #2f3336;
+  --muted: #1c1c1c;
+  --border: rgb(255 255 255 / 16%);
   --popover: #000;
-  --primary: #1d9bf0;
-  --sidebar: #17181c;
-  --secondary: #e7e9ea;
-  --background: #000;
-  --foreground: #e7e9ea;
-  --shadow-color: rgb(29 161 242 / 25%);
-  --sidebar-accent: #061622;
-  --sidebar-border: #2f3336;
-  --card-foreground: #e7e9ea;
-  --sidebar-primary: #1d9bf0;
-  --muted-foreground: #71767b;
-  --accent-foreground: #1d9bf0;
-  --popover-foreground: #e7e9ea;
-  --sidebar-foreground: #e7e9ea;
-  --sidebar-accent-foreground: #1d9bf0;
-  --surface-elevated: #1d1f23;
-  --text-secondary: #71767b;
+  --primary: #fff;
+  --sidebar: #141414;
+  --secondary: #fff;
+  --background: #0a0a0a;
+  --foreground: #fff;
+  --card-foreground: #fff;
+  --muted-foreground: #a3a3a3;
+  --popover-foreground: #fff;
+  --primary-foreground: #0a0a0a;
+  --surface-elevated: #1c1c1c;
+  --text-secondary: #d4d4d4;
 
   color-scheme: dark;
 }

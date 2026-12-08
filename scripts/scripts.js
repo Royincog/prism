@@ -183,6 +183,32 @@ async function loadEager(doc) {
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
+/**
+ * Fades sections in as they scroll into view (DESIGN.md `.reveal`).
+ * Content already in the viewport is never hidden, and CSS only hides
+ * `.reveal:not(.in)` when motion is allowed.
+ * @param {Element} main The main element
+ */
+function initReveal(main) {
+  const targets = main.querySelectorAll(
+    ':scope > .section:not(:first-of-type) > div > *, :scope > .section:not(:first-of-type) .cards li',
+  );
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  targets.forEach((el) => {
+    el.classList.add('reveal');
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+    else observer.observe(el);
+  });
+}
+
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('body > header'));
 
@@ -193,6 +219,7 @@ async function loadLazy(doc) {
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
 
+  initReveal(main);
   loadFooter(doc.querySelector('body > footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);

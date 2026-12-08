@@ -34,3 +34,27 @@ main .section:has(.portfolio-hero) .portfolio-hero {
     margin-right: auto;
   }
 }
+
+/* Live preview section: copy beside the demo on wide screens */
+@media (width >= 900px) {
+  main .section.portfolio-hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
+    align-items: center;
+    gap: calc(var(--cell) * 4);
+    max-width: var(--maxw);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--gutter);
+  }
+
+  main .section.portfolio-hero-container > div {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  main .section.portfolio-hero-container .portfolio-hero {
+    margin: 0;
+  }
+}
