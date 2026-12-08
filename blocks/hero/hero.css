@@ -46,6 +46,7 @@
   left: 0;
   height: 1px;
   background: var(--line);
+  transform: scaleX(0);
   transform-origin: left;
 }
 
@@ -82,6 +83,9 @@
 .hero .hero-ln > span,
 .hero .hero-tl > span {
   display: inline-block;
+
+  /* start state of the line reveal; hero-ready plays it to translateY(0) */
+  transform: translateY(115%);
 }
 
 /* right column: subheading, then notes */
@@ -238,54 +242,71 @@
   }
 }
 
-/* load animation — only hide when motion is allowed */
-@media (prefers-reduced-motion: no-preference) {
-  .hero .hero-ln > span,
-  .hero .hero-tl > span {
-    transform: translateY(115%);
+/* load animation — plays unless the visitor prefers reduced motion (the pixel field itself always runs) */
+.hero.hero-ready .hero-ln > span {
+  animation: hero-line var(--dur-hero) steps(6) calc(0.1s + var(--i, 0) * 0.11s) both;
+}
+
+.hero.hero-ready .hero-tl > span {
+  animation: hero-line var(--dur-hero) steps(6) calc(0.36s + var(--i, 0) * 0.08s) both;
+}
+
+.hero.hero-ready .hero-head::after {
+  animation: hero-line-x var(--dur-hero) var(--ease-out-expo) 0.5s both;
+}
+
+.hero .hero-foot,
+.hero .hero-skills,
+.hero .hero-actions {
+  opacity: 0;
+}
+
+.hero.hero-ready .hero-foot {
+  animation: hero-in var(--dur-hero) steps(6) 0.58s both;
+}
+
+.hero.hero-ready .hero-skills {
+  animation: hero-in var(--dur-hero) steps(6) 0.78s both;
+}
+
+.hero.hero-ready .hero-actions {
+  animation: hero-in var(--dur-hero) steps(6) 0.88s both;
+}
+
+@media (width >= 900px) {
+  .hero .hero-col::before {
+    transform: scaleY(0);
   }
 
-  .hero.hero-ready .hero-ln > span {
-    animation: hero-line var(--dur-hero) steps(6) calc(0.1s + var(--i, 0) * 0.11s) both;
+  .hero.hero-ready .hero-col::before {
+    animation: hero-line-y 0.85s var(--ease-out-expo) 0.42s both;
   }
+}
 
+/* reduced motion: show the settled hero immediately, like the reference */
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero-ready .hero-ln > span,
   .hero.hero-ready .hero-tl > span {
-    animation: hero-line var(--dur-hero) steps(6) calc(0.36s + var(--i, 0) * 0.08s) both;
-  }
-
-  .hero .hero-head::after {
-    transform: scaleX(0);
+    animation: none;
+    transform: none;
   }
 
   .hero.hero-ready .hero-head::after {
-    animation: hero-line-x var(--dur-hero) var(--ease-out-expo) 0.5s both;
+    animation: none;
+    transform: scaleX(1);
   }
 
-  .hero .hero-foot,
-  .hero .hero-skills,
-  .hero .hero-actions {
-    opacity: 0;
-  }
-
-  .hero.hero-ready .hero-foot {
-    animation: hero-in var(--dur-hero) steps(6) 0.58s both;
-  }
-
-  .hero.hero-ready .hero-skills {
-    animation: hero-in var(--dur-hero) steps(6) 0.78s both;
-  }
-
+  .hero.hero-ready .hero-foot,
+  .hero.hero-ready .hero-skills,
   .hero.hero-ready .hero-actions {
-    animation: hero-in var(--dur-hero) steps(6) 0.88s both;
+    animation: none;
+    opacity: 1;
   }
 
   @media (width >= 900px) {
-    .hero .hero-col::before {
-      transform: scaleY(0);
-    }
-
     .hero.hero-ready .hero-col::before {
-      animation: hero-line-y 0.85s var(--ease-out-expo) 0.42s both;
+      animation: none;
+      transform: scaleY(1);
     }
   }
 }

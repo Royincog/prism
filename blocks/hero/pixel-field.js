@@ -24,7 +24,7 @@ export default function initPixelField(hero) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The field animates regardless of prefers-reduced-motion, by design (see DESIGN.md §6).
   const seed = Math.random() * 1000;
 
   let W = 0;
@@ -97,7 +97,7 @@ export default function initPixelField(hero) {
 
   const render = () => {
     const tt = t * 0.001;
-    const intro = reduced ? 1 : Math.min(1, tt / INTRO_SECONDS);
+    const intro = Math.min(1, tt / INTRO_SECONDS);
 
     // the shared pointer field is in viewport rows; map this canvas's rows onto it
     const hb = hero.getBoundingClientRect();
@@ -176,11 +176,7 @@ export default function initPixelField(hero) {
   window.addEventListener('load', measureSafes);
   const settle = setTimeout(measureSafes, 1500);
 
-  if (reduced) {
-    render();
-  } else {
-    raf = requestAnimationFrame(loop);
-  }
+  raf = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(raf);

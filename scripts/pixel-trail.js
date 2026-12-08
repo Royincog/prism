@@ -48,8 +48,8 @@ const hash = (c, r) => {
 
 export default function initPixelTrail() {
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!fine || reduced) return () => {};
+  // runs regardless of prefers-reduced-motion: the hero pixel field is the same in every browser
+  if (!fine) return () => {};
 
   const canvas = document.createElement('canvas');
   canvas.className = 'pixel-trail';
