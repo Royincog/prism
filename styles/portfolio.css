@@ -45,6 +45,113 @@ main .default-content-wrapper {
   max-width: var(--maxw);
 }
 
+/* eyebrow label: a paragraph directly above an h2 (DESIGN.md "Eyebrow label") */
+main .section p:has(+ h2) {
+  margin: 0 0 var(--cell);
+  max-width: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  line-height: 1.62;
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--muted-label);
+}
+
+main .section h2 {
+  margin-top: 0;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+/* section style: intro — one large statement */
+main .section.intro {
+  padding-bottom: 0;
+}
+
+main .section.intro h2,
+main .section.intro .default-content-wrapper > p:not(:has(+ h2)) {
+  max-width: 24ch;
+  font-size: var(--fs-h2);
+  line-height: 1.06;
+  letter-spacing: var(--ls-h2);
+  color: var(--ink);
+}
+
+/* section style: editorial — label and heading left, copy right */
+main .section.editorial {
+  padding-top: var(--section-pad-y-ed);
+  padding-bottom: var(--section-pad-y-ed);
+}
+
+@media (width >= 900px) {
+  main .section.editorial .default-content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--cell) * 4);
+  }
+
+  main .section.editorial .default-content-wrapper > h2,
+  main .section.editorial .default-content-wrapper > p:has(+ h2) {
+    grid-column: 1;
+  }
+
+  main .section.editorial .default-content-wrapper > :not(h2, p:has(+ h2)) {
+    grid-column: 2;
+  }
+
+  main .section.editorial .default-content-wrapper > h2 {
+    grid-row: 2 / span 20;
+    align-self: start;
+  }
+
+  /* reserve the eyebrow row in column 2 so copy starts level with the heading, in order */
+  main .section.editorial .default-content-wrapper::before {
+    content: '';
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* section style: cta — big heading, animated underline links, black button */
+main .section.cta {
+  padding-top: var(--section-pad-y-cta);
+  padding-bottom: var(--section-pad-y-cta);
+  border-top: 1px solid var(--line);
+}
+
+main .section.cta h2 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1, 0.92);
+  letter-spacing: var(--ls-h1);
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+
+main .section.cta p a:any-link:not(.button) {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0% 3px no-repeat;
+  color: var(--ink);
+  transition: background-size 0.45s var(--ease-out-expo);
+  padding-bottom: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main .section.cta p a:any-link:not(.button):hover {
+    background-size: 100% 3px;
+  }
+}
+
+@media (hover: none) {
+  main .section.cta p a:any-link:not(.button) {
+    background-size: 100% 1px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.button.primary:hover {
+    transform: translateY(-2px);
+  }
+}
+
 /* scroll reveal — content stays visible without JS or when motion is reduced */
 @media (prefers-reduced-motion: no-preference) {
   main .reveal {
