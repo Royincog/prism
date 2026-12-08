@@ -206,6 +206,29 @@ header nav .nav-brand img {
   display: block;
 }
 
+header .nav-brand a.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cell);
+}
+
+header nav .nav-brand img.brand-mark {
+  width: 32px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* the mark steps in with the page, like the hero reveal */
+@media (prefers-reduced-motion: no-preference) {
+  header .nav-brand a.brand-link:hover .brand-mark {
+    animation: mark-step 0.5s steps(5);
+  }
+}
+
+@keyframes mark-step {
+  50% { transform: translateY(-2px); }
+}
+
 /* sections */
 header nav .nav-sections {
   grid-area: sections;
