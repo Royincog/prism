@@ -67,3 +67,4 @@ export default function decorate(block) {
   block.replaceChildren(inner);
   requestAnimationFrame(() => block.classList.add('hero-ready'));
 }
+// craft redesign — see DESIGN.md

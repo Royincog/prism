@@ -242,3 +242,4 @@ async function loadPage() {
 }
 
 loadPage();
+// craft redesign — see DESIGN.md
