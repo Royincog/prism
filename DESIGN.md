@@ -212,6 +212,8 @@ Skip `wSpin`, `smJump`, `smHeart` and `ttOver` unless requested. They belong to 
 
 ### Reduced-motion fallback (required for every animation)
 
+**Owner exception (2026-12-09):** the hero is deliberately uniform for every visitor. The hero pixel field (`blocks/hero/pixel-field.js`), the pointer effects (`scripts/pixel-trail.js`) and the hero entrance animations (`blocks/hero/hero.css`) ignore `prefers-reduced-motion`, and the blanket reduce rule below excludes `.hero`. This was chosen so the hero looks the same in every Chrome regardless of the OS "animation effects" setting (Windows turns it off for battery saver, remote sessions and some accessibility profiles). Everything else on the page, including scroll reveals, the blog carousel and hover motion, still follows the preference as described below. Revisit this if motion sensitivity becomes a concern; the fix is to restore the `reduced` checks in those three files.
+
 The reference defines a reduced-motion rule only for the hero lines, the hero tagline and image, the hero lines' hairline, `.hcol::before`, the logo spin and the scroll cue. These were not found for hover transitions, `.reveal`, the carousel or the footer. The portfolio must cover all of them:
 
 ```css
@@ -299,4 +301,5 @@ Shadows: only one was found, `0 2px 12px rgba(10,10,10,.14)`, on the game pad bu
 - Body-level muted text uses `--muted-foreground: #6b6b6b` for AA contrast. The `#8b8b8b` value is `--muted-label`, used only for mono eyebrow labels.
 - `blocks/hero` no longer uses the shader canvas. It uses the stepped `heroLine`, `heroIn` and `lineGrowX/Y` animations.
 - Logo: "Burst R", a pixel R with a dithered pink/blush burst opening from the corner (green `#165823` stem and outer dots, pink `#FF788D`, blush `#FFDADA`; no outline), built on a 14x14 square-pixel grid like the hero pixel field; lockups set `RAJ` in pixel letters at the same pixel size. Files in `icons/` and the repo root, full kit and rules in `brand/BRAND.md`. The header shows the mark at 42px (3px pixels); the nav link text is visually hidden but remains the accessible name. Below 28px the plain-R small cut is used. Its hover is the only logo motion (`steps(5)`, reduced-motion safe). The reference's `wSpin` logo spin is still not used.
+- The hero ignores `prefers-reduced-motion` by owner decision (see the exception in §6); all other motion still respects it.
 - Scroll reveal is `initReveal` in `scripts/scripts.js` and the `.reveal` rules in `styles/portfolio.css`. Content already in view is never hidden.
