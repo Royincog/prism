@@ -38,4 +38,5 @@ footer .footer a:any-link:focus-visible {
     padding: calc(var(--cell) * 3) var(--gutter);
   }
 }
+
 /* craft redesign — see DESIGN.md */

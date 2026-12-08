@@ -366,4 +366,5 @@ header nav .nav-tools a.button.primary:any-link:hover {
   background-color: var(--primary-hover);
   color: var(--primary-foreground);
 }
+
 /* craft redesign — see DESIGN.md */
