@@ -122,8 +122,8 @@ export default async function decorate(block) {
     const mark = document.createElement('img');
     mark.src = `${window.hlx.codeBasePath}/icons/prism.svg`;
     mark.alt = '';
-    mark.width = 20;
-    mark.height = 28;
+    mark.width = 42;
+    mark.height = 42;
     mark.className = 'brand-mark';
     const name = document.createElement('span');
     name.className = 'brand-name';

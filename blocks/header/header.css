@@ -210,14 +210,15 @@ header .nav-brand a.brand-link {
   display: inline-flex;
   align-items: center;
 
-  /* 28px wide tap target around the 20px mark, layout unchanged */
+  /* 50px wide tap target around the 42px mark, layout unchanged */
   padding: 0 4px;
   margin: 0 -4px;
 }
 
 header nav .nav-brand img.brand-mark {
-  width: 20px;
-  height: 28px;
+  /* 14x14 pixel grid at 3px per pixel */
+  width: 42px;
+  height: 42px;
   image-rendering: pixelated;
 }
 
