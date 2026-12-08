@@ -1,0 +1,82 @@
+/* Steps — hairline-ruled numbered rows; siblings dim on hover (DESIGN.md "Step dim") */
+.steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.steps-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--cell) calc(var(--cell) * 2);
+  padding: calc(var(--cell) * 2) 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity var(--dur-base);
+}
+
+.steps-num,
+.steps-period {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  line-height: 1.62;
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--muted-label);
+}
+
+.steps-num {
+  padding-top: 0.7em;
+}
+
+.steps-title h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-card-title);
+}
+
+.steps-period {
+  margin-top: 6px;
+
+  /* AA contrast for real content */
+  color: var(--muted-foreground);
+}
+
+.steps-body {
+  grid-column: 2;
+}
+
+.steps-body > :first-child {
+  margin-top: 0;
+}
+
+.steps-body p {
+  max-width: 52ch;
+  font-size: var(--fs-card-body);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (width >= 900px) {
+  .steps-item {
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .steps-body {
+    grid-column: 3;
+  }
+
+  .steps-body > :first-child {
+    margin-top: 0.4em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .steps-list:hover .steps-item:not(:hover) {
+    opacity: 0.45;
+  }
+}

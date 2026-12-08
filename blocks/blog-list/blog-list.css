@@ -1,0 +1,168 @@
+/* Blog list — draggable scroll-snap track, hairline cards (DESIGN.md §5 carousel) */
+.blog-list {
+  position: relative;
+}
+
+.blog-list-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: var(--cell);
+}
+
+.blog-list-arrow {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-ui), border-color var(--dur-ui), color var(--dur-ui);
+}
+
+.blog-list-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-list-arrow:not(:disabled):hover {
+    border-color: var(--hover-blue);
+    background-color: var(--hover-blue);
+    color: var(--paper);
+  }
+}
+
+.blog-list-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+}
+
+.blog-list-track::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-list-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.blog-list-item {
+  flex: 0 0 90%;
+  scroll-snap-align: start;
+}
+
+.blog-list-item + .blog-list-item {
+  border-left: 1px solid var(--line);
+}
+
+@media (width >= 681px) {
+  .blog-list-item {
+    flex-basis: 380px;
+  }
+}
+
+.blog-list-link:any-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cell);
+  height: 100%;
+  min-height: 340px;
+  padding: calc(var(--cell) * 2);
+  box-sizing: border-box;
+  color: var(--ink);
+  transition: background-color var(--dur-ui);
+}
+
+.blog-list-link:any-link:hover {
+  color: var(--ink);
+}
+
+.blog-list-meta,
+.blog-list-tags,
+.blog-list-cta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  line-height: 1.62;
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--muted-label);
+}
+
+.blog-list-link h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ls-card-title);
+  text-wrap: balance;
+}
+
+.blog-list-desc {
+  margin: 0;
+  max-width: var(--readw);
+  font-size: var(--fs-card-body);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.blog-list-tags {
+  /* AA contrast: real content uses the darker muted tone, not the decorative label gray */
+  color: var(--muted-foreground);
+}
+
+.blog-list-cta {
+  margin-top: auto;
+  color: var(--ink);
+}
+
+.blog-list-empty {
+  margin: 0;
+  padding: calc(var(--cell) * 2) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted-foreground);
+}
+
+/* the CTA is always visible on touch; hover devices get a stepped reveal */
+@media (hover: hover) and (pointer: fine) {
+  .blog-list-link:hover {
+    background-color: var(--surface-soft, #fafafa);
+  }
+
+  .blog-list-cta {
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform var(--dur-slow) steps(4), opacity var(--dur-slow) steps(4);
+  }
+
+  .blog-list-link:hover .blog-list-cta,
+  .blog-list-link:focus-visible .blog-list-cta {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-list-cta {
+    transform: none;
+    opacity: 1;
+  }
+
+  .blog-list-track {
+    scroll-behavior: auto;
+  }
+}
