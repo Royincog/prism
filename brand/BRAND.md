@@ -1,6 +1,6 @@
 # Prism logo guidelines
 
-Mark: **Burst R**. A pixel R with a dithered burst of light opening from the bottom-right corner, built on one 14x14 pixel grid. The wordmark `PRISM` is set in pixel letters on the same grid.
+Mark: **Burst R**. A pixel R with a dithered burst of light opening from the bottom-right corner, built on one 14x14 pixel grid. The wordmark `RAJ` is set in pixel letters on the same grid.
 
 Fits DESIGN.md: square pixels only, no outline, no radius, paper and ink around it, and the same dithered field as the hero.
 
@@ -53,9 +53,9 @@ On dark, green fails (2.31:1 on ink). Use the reversed files, where the stem and
 - The R is 5 x 7 cells, top-left, at column 0 / row 0. Nothing else sits in columns 0-5 of rows 0-7 (its clear space; the R leg ends at column 4, row 6).
 - The burst fills the bottom-right: distance d from the bottom-right corner cell sets the colour. d < 3 blush; 3-5 blush/pink checker; 5-7 pink/blush checker; 7-9 pink/empty checker; 9-11 green dots on even cells; beyond that empty.
 - In the master each pixel is inset 1 unit inside its 16-unit cell, so pixels read as separate squares.
-- Horizontal lockup: symbol, a gap of 3 symbol cells, then `PRISM` at 12 units per cell (3/4 of the symbol cell), centred vertically.
-- Stacked lockup: symbol, a gap of 2 symbol cells, then `PRISM` at 6 units per cell, centred.
-- Wordmark letters are 5 x 7 cells with a 1-cell gap, in ink.
+- Horizontal lockup: symbol, a gap of 3 symbol cells, then `RAJ` at the same pixel size as the symbol (16 units per cell), centred vertically.
+- Stacked lockup: symbol, a gap of 2 symbol cells, then `RAJ` at half the symbol pixel size (8 units per cell), centred.
+- Wordmark letters are 5 x 7 cells with a 1-cell gap, in ink. The pixel font has only the letters needed (R, A, J, plus P, I, S, M from earlier work); add new glyphs on the same 5 x 7 grid.
 
 ## Clear space
 
@@ -66,8 +66,8 @@ Keep 2 cells (2/14 of the symbol width) free on every side.
 | Version | Minimum |
 |---|---|
 | Symbol | 28 px (2 px cells). Use 42 px in the site header. Below 28 px use the small-size cut (plain R, 14 px tall minimum) |
-| Horizontal lockup | 155 px wide (4 px per symbol cell, 3 px per letter cell). Below that, use the symbol |
-| Stacked lockup | 87 px wide |
+| Horizontal lockup | 136 px wide (4 px per symbol and letter cell, 34 cells wide). Below that, use the symbol |
+| Stacked lockup | 56 px wide (4 px symbol cells, 2 px letter cells) |
 
 Keep pixels on the device grid: scale in whole multiples (28, 42, 56 px). Fractional sizes blur the edges.
 
@@ -97,5 +97,5 @@ On hover of the header mark: a 2 px lift in 5 steps over 0.5 s (`steps(5)`). Dis
 - Trademark and similarity search not done. Run one before commercial use.
 - Print colour values (CMYK, Pantone) not defined.
 - The master SVGs are built from many `<rect>` pixels (hundreds of anchor points, audit flags it as complex). That is inherent to a pixel mark and fine for web; for print vector work, merge adjacent pixels in a vector editor.
-- The nav text in the DA nav document ("Prism") is the accessible name of the header mark and is visually hidden.
+- The wordmark is `RAJ` while the site and nav are still named "Prism" (DA nav text, page titles, filenames `prism-*`). The header shows only the mark, and the nav text "Prism" is its visually hidden accessible name. Decide whether the site name should become Raj too.
 - The burst is dense. It is strongest at 42 px and up; at 28 px in the header it read as a blob, which is why the header uses 42 px.
