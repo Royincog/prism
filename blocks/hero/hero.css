@@ -1,4 +1,4 @@
-/* Hero — paper, uppercase display headline, hairline rules, stepped reveal (DESIGN.md §6) */
+/* Hero — white header bar over a pixel field: headline left, subheading right (DESIGN.md §6) */
 
 .hero-container .hero-wrapper {
   max-width: unset;
@@ -11,29 +11,121 @@
 
 .hero {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   min-height: calc(100svh - var(--nav-height));
-  padding: 0 var(--gutter);
   border-bottom: 1px solid var(--line);
   background-color: var(--paper);
   color: var(--ink);
 }
 
-.hero .hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+/* pixel field canvas: grid + colour field, behind everything */
+.hero .hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* header bar: solid paper, hairline underneath, field starts below it */
+.hero .hero-head {
+  position: relative;
+  z-index: 5;
+  padding: 0 var(--gutter);
+  background: var(--paper);
+}
+
+.hero .hero-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+.hero .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--cell) * 3);
+  align-items: stretch;
   box-sizing: border-box;
   max-width: var(--maxw);
-  min-height: inherit;
   margin: 0 auto;
-  padding: var(--section-pad-y) 0 var(--cell);
-  justify-content: flex-end;
+  padding: calc(var(--cell) * 2) 0 calc(var(--cell) * 2 + 2px);
+}
+
+.hero .hero-grid h1 {
+  margin: 0;
+  align-self: start;
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: var(--ls-h1);
+  text-transform: uppercase;
+}
+
+.hero .hero-ln,
+.hero .hero-tl {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero .hero-ln > span,
+.hero .hero-tl > span {
+  display: inline-block;
+}
+
+/* right column: subheading, then notes */
+.hero .hero-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--cell) * 2);
+}
+
+.hero .hero-tagline {
+  margin: 0;
+  font-size: clamp(13px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.hero .hero-tagline .hero-tl {
+  display: block;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.hero .hero-tagline .hero-tl:last-child {
+  text-align-last: left;
+}
+
+.hero .hero-tagline .hero-tl > span {
+  display: block;
+}
+
+.hero .hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .hero .hero-eyebrow {
-  margin: 0 0 var(--cell);
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-mono-label);
   line-height: 1.62;
@@ -42,59 +134,33 @@
   color: var(--muted-label);
 }
 
-.hero .hero-inner h1 {
-  margin: 0;
-  max-width: 12ch;
-  font-size: var(--fs-h1);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: var(--ls-h1);
-  text-transform: uppercase;
-}
-
-.hero .hero-ln {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.06em;
-}
-
-.hero .hero-ln > span {
-  display: inline-block;
-}
-
-/* hairline under the headline grows from the left */
-.hero .hero-inner h1::after {
-  content: '';
-  display: block;
-  height: 1px;
-  margin-top: var(--cell);
-  background: var(--ink);
-  transform-origin: left;
-}
-
-.hero .hero-tagline {
-  margin: calc(var(--cell) * 1.5) 0 0;
-  max-width: 26ch;
-  font-size: var(--fs-lead);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-.hero .hero-inner > p:not(.hero-eyebrow, .hero-tagline, .hero-action) {
-  margin: var(--cell) 0 0;
+.hero .hero-foot > p:not(.hero-eyebrow) {
   max-width: var(--readw);
-  font-size: var(--fs-card-body);
-  line-height: 1.5;
+  margin: 0 0 0 auto;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--ink-2);
+  text-align: right;
+}
+
+/* below the bar: skills and actions sit in the field, which keeps clear of them */
+.hero .hero-lower {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin: auto auto 0;
+  padding: var(--section-pad-y) var(--gutter) calc(var(--cell) * 3);
 }
 
 .hero .hero-skills {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   flex-wrap: wrap;
   gap: 8px 20px;
-  margin: calc(var(--cell) * 1.5) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
@@ -109,6 +175,8 @@
 
 .hero .hero-actions {
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
@@ -126,7 +194,7 @@
   min-height: 55px;
   padding: 16px 36px;
   border: 1px solid var(--ink);
-  background: transparent;
+  background: var(--paper);
   color: var(--ink);
   font-size: 15px;
   letter-spacing: var(--ls-btn);
@@ -149,17 +217,21 @@
 }
 
 @media (width >= 900px) {
-  .hero .hero-inner {
-    padding-bottom: calc(var(--cell) * 4);
+  .hero .hero-grid {
+    grid-template-columns: 1.6fr 1fr;
   }
 
-  /* vertical rule, 900px+ only (lineGrowY) */
-  .hero::before {
+  /* vertical divider spans the full height of the bar */
+  .hero .hero-col {
+    padding-left: calc(var(--cell) * 3);
+  }
+
+  .hero .hero-col::before {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--gutter) + var(--cell) * 2);
+    top: calc(var(--cell) * -2);
+    bottom: calc(var(--cell) * -2);
+    left: 0;
     width: 1px;
     background: var(--line);
     transform-origin: top;
@@ -168,56 +240,51 @@
 
 /* load animation — only hide when motion is allowed */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .hero-ln > span {
+  .hero .hero-ln > span,
+  .hero .hero-tl > span {
     transform: translateY(115%);
   }
 
   .hero.hero-ready .hero-ln > span {
-    animation: hero-line var(--dur-hero) steps(6) calc(var(--i, 0) * 0.08s) both;
+    animation: hero-line var(--dur-hero) steps(6) calc(0.1s + var(--i, 0) * 0.11s) both;
   }
 
-  .hero .hero-inner h1::after {
+  .hero.hero-ready .hero-tl > span {
+    animation: hero-line var(--dur-hero) steps(6) calc(0.36s + var(--i, 0) * 0.08s) both;
+  }
+
+  .hero .hero-head::after {
     transform: scaleX(0);
   }
 
-  .hero.hero-ready .hero-inner h1::after {
+  .hero.hero-ready .hero-head::after {
     animation: hero-line-x var(--dur-hero) var(--ease-out-expo) 0.5s both;
   }
 
-  .hero .hero-eyebrow,
-  .hero .hero-tagline,
-  .hero .hero-inner > p:not(.hero-action),
+  .hero .hero-foot,
   .hero .hero-skills,
   .hero .hero-actions {
     opacity: 0;
   }
 
-  .hero.hero-ready .hero-eyebrow,
-  .hero.hero-ready .hero-tagline,
-  .hero.hero-ready .hero-inner > p:not(.hero-action),
-  .hero.hero-ready .hero-skills,
-  .hero.hero-ready .hero-actions {
+  .hero.hero-ready .hero-foot {
     animation: hero-in var(--dur-hero) steps(6) 0.58s both;
   }
 
-  .hero.hero-ready .hero-inner > p:not(.hero-eyebrow, .hero-tagline, .hero-action) {
-    animation-delay: 0.68s;
-  }
-
   .hero.hero-ready .hero-skills {
-    animation-delay: 0.78s;
+    animation: hero-in var(--dur-hero) steps(6) 0.78s both;
   }
 
   .hero.hero-ready .hero-actions {
-    animation-delay: 0.88s;
+    animation: hero-in var(--dur-hero) steps(6) 0.88s both;
   }
 
   @media (width >= 900px) {
-    .hero::before {
+    .hero .hero-col::before {
       transform: scaleY(0);
     }
 
-    .hero.hero-ready::before {
+    .hero.hero-ready .hero-col::before {
       animation: hero-line-y 0.85s var(--ease-out-expo) 0.42s both;
     }
   }

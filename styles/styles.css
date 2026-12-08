@@ -63,6 +63,10 @@
   --dur-reveal: 0.8s;
   --dur-hero: 0.9s;
 
+  /* background pixel grid */
+  --grid-cell: 9px;
+  --grid-line: #f3f3f3;
+
   /* EDS bridge → base.css */
   --background-color: var(--background);
   --light-color: var(--card);
@@ -104,6 +108,12 @@ body {
   display: none;
   margin: 0;
   background-color: var(--background-color);
+
+  /* pixel grid (after craft.wild.as): 1px hairlines every --grid-cell, document-aligned so it scrolls with the page */
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
@@ -186,6 +196,21 @@ pre {
 
 main > div {
   margin: 40px var(--gutter);
+}
+
+/* cursor pixel trail sits behind the page content */
+.pixel-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 input,

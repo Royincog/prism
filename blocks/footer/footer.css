@@ -1,5 +1,5 @@
 footer {
-  background-color: var(--paper);
+  background-color: transparent;
   border-top: 1px solid var(--line);
   color: var(--muted-foreground);
   font-family: var(--font-mono);

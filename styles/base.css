@@ -71,6 +71,7 @@
   --primary-foreground: #0a0a0a;
   --surface-elevated: #1c1c1c;
   --text-secondary: #d4d4d4;
+  --grid-line: #141414;
 
   color-scheme: dark;
 }
