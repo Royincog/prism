@@ -22,6 +22,7 @@
  */
 
 import { CELL } from '../pixel-trail.js';
+import { onThemeChange } from '../theme.js';
 
 const SCENES = {
   'christmas-tree': () => import('./christmas-tree.js'),
@@ -46,6 +47,15 @@ export default function mountScene(block, name) {
   let H = 0;
   let gridColor = '#f3f3f3';
   let lineColor = 'rgb(10 10 10 / 12%)';
+  let styleBlock = null;
+  const cssCache = {};
+  // cached CSS custom property lookup handed to scenes; refreshed by readStyle()
+  const css = (prop) => {
+    if (!(prop in cssCache) && styleBlock) {
+      cssCache[prop] = getComputedStyle(styleBlock).getPropertyValue(prop).trim();
+    }
+    return cssCache[prop] || '';
+  };
   let seconds = 0;
   let visible = true;
   let raf = 0;
@@ -65,7 +75,7 @@ export default function mountScene(block, name) {
     drawGrid();
     if (scene) {
       scene.frame(ctx, {
-        seconds, dt, still: motion.matches, line: lineColor,
+        seconds, dt, still: motion.matches, line: lineColor, css,
       });
     }
   };
@@ -94,6 +104,14 @@ export default function mountScene(block, name) {
     if (!dead) render(0);
   };
 
+  const readStyle = () => {
+    styleBlock = block;
+    Object.keys(cssCache).forEach((k) => delete cssCache[k]);
+    const style = getComputedStyle(block);
+    gridColor = style.getPropertyValue('--grid-line').trim() || gridColor;
+    lineColor = style.getPropertyValue('--line').trim() || lineColor;
+  };
+
   const size = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = block.clientWidth;
@@ -101,9 +119,7 @@ export default function mountScene(block, name) {
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const style = getComputedStyle(block);
-    gridColor = style.getPropertyValue('--grid-line').trim() || gridColor;
-    lineColor = style.getPropertyValue('--line').trim() || lineColor;
+    readStyle();
     if (scene && scene.resize) scene.resize({ W, H });
     sync();
   };
@@ -118,6 +134,8 @@ export default function mountScene(block, name) {
   io.observe(block);
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
+  // a stopped scene (still, hidden, off-screen) paints one frame, so a theme flip repaints it too
+  const offTheme = onThemeChange(() => { readStyle(); sync(); });
 
   const load = SCENES[name];
   if (load) {
@@ -136,6 +154,7 @@ export default function mountScene(block, name) {
     io.disconnect();
     document.removeEventListener('visibilitychange', sync);
     motion.removeEventListener('change', sync);
+    offTheme();
     canvas.remove();
   };
 }

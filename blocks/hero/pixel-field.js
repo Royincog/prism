@@ -7,6 +7,7 @@
  */
 
 import { CELL, bandColor, trail } from '../../scripts/pixel-trail.js';
+import { pixelPalette, onThemeChange } from '../../scripts/theme.js';
 
 const INTRO_SECONDS = 1.6;
 
@@ -34,6 +35,7 @@ export default function initPixelField(hero) {
   let safes = [];
   let docTop = 0;
   let lineColor = '#f3f3f3';
+  let palette = pixelPalette();
   let t = 0;
   let visible = true;
   let raf = 0;
@@ -54,6 +56,10 @@ export default function initPixelField(hero) {
     }).filter((s) => s[2] - s[0] > 1);
   };
 
+  const readGrid = () => {
+    lineColor = getComputedStyle(hero).getPropertyValue('--grid-line').trim() || '#f3f3f3';
+  };
+
   const size = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = hero.clientWidth;
@@ -63,7 +69,7 @@ export default function initPixelField(hero) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CELL) + 1;
     rows = Math.ceil(H / CELL) + 2;
-    lineColor = getComputedStyle(hero).getPropertyValue('--grid-line').trim() || '#f3f3f3';
+    readGrid();
     measureSafes();
   };
 
@@ -147,7 +153,7 @@ export default function initPixelField(hero) {
             v += smooth(nx, ny, tt) + (hash(c, r, seed) - 0.5) * 0.12
               + Math.sin(c * 0.6 + r * 0.8 + tt * 1.7) * 0.045;
           }
-          const col = bandColor(v);
+          const col = bandColor(v, palette);
           if (col) {
             ctx.fillStyle = col;
             ctx.fillRect(c * CELL, y, s, s);
@@ -176,10 +182,17 @@ export default function initPixelField(hero) {
   window.addEventListener('load', measureSafes);
   const settle = setTimeout(measureSafes, 1500);
 
+  // the loop repaints every frame while visible, so new colours show up on the next one
+  const offTheme = onThemeChange(() => {
+    palette = pixelPalette();
+    readGrid();
+  });
+
   raf = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(raf);
+    offTheme();
     clearTimeout(settle);
     ro.disconnect();
     io.disconnect();

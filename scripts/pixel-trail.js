@@ -12,20 +12,19 @@
  *  - below the hero, shockwave cells hold at full heat and then dissolve
  */
 
+import { LIGHT_PX, pixelPalette, onThemeChange } from './theme.js';
+
 export const CELL = 9;
 export const BRUSH = 10;
 
-// heat value -> colour, ordered dark to light by luminance (forest green, rose, blush, pale pink)
-export const BANDS = [
-  [0.78, '#FFF2F2'],
-  [0.62, '#FFDADA'],
-  [0.46, '#FF788D'],
-  [0.30, '#165823'],
-];
+// heat thresholds, lowest band first; band i is painted with palette[i] (CSS --px-1..--px-4)
+export const BAND_MINS = [0.30, 0.46, 0.62, 0.78];
 
-export function bandColor(v) {
-  const band = BANDS.find(([min]) => v >= min);
-  return band ? band[1] : null;
+export function bandColor(v, palette = LIGHT_PX) {
+  for (let i = BAND_MINS.length - 1; i >= 0; i -= 1) {
+    if (v >= BAND_MINS[i]) return palette[i];
+  }
+  return null;
 }
 
 /** Shared field state. The hero reads `heat` (viewport rows) and `shake` every frame. */
@@ -63,6 +62,8 @@ export default function initPixelTrail() {
   let cols = 0;
   let rows = 0;
   let { heat } = trail;
+  let palette = pixelPalette();
+  const offTheme = onThemeChange(() => { palette = pixelPalette(); });
   let dis = new Float32Array(0);
   const waves = [];
   let raf = 0;
@@ -353,7 +354,7 @@ export default function initPixelTrail() {
     for (let r = 0; r < rows; r += 1) {
       for (let c = 0; c < cols; c += 1) {
         const v = heat[r * cols + c];
-        const col = v > 0 ? bandColor(v * 0.9) : null;
+        const col = v > 0 ? bandColor(v * 0.9, palette) : null;
         if (col) {
           ctx.fillStyle = col;
           ctx.fillRect(c * CELL, r * CELL + off, s, s);
@@ -448,6 +449,7 @@ export default function initPixelTrail() {
 
   return () => {
     cancelAnimationFrame(raf);
+    offTheme();
     window.removeEventListener('resize', size);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerdown', onDown);

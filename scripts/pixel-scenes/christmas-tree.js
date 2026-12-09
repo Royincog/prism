@@ -114,11 +114,20 @@ export function treeLayout(W, H) {
   };
 }
 
+// fallbacks only; the live colours come from CSS (--tree-*) so dark mode can swap them
 const FOLIAGE = '#165823';
 const TRUNK = '#7a4a2b';
 const STAR = '#FF788D';
 const SNOW = '#FFF2F2';
 const ORNAMENTS = ['#FF788D', '#FFDADA', '#FFF2F2'];
+
+const treeColors = (css) => ({
+  foliage: css('--tree-foliage') || FOLIAGE,
+  trunk: css('--tree-trunk') || TRUNK,
+  star: css('--tree-star') || STAR,
+  snow: css('--tree-snow') || SNOW,
+  ornaments: [1, 2, 3].map((n, i) => css(`--tree-orn-${n}`) || ORNAMENTS[i]),
+});
 const GROW_SECONDS = 3;
 const SNOW_COUNT = 28;
 
@@ -129,20 +138,20 @@ export default function createScene() {
   let size = { W: 0, H: 0 };
   let layout = treeLayout(0, 0);
 
-  const drawTree = (ctx, seconds, still) => {
+  const drawTree = (ctx, seconds, still, colors) => {
     const progress = still ? 1 : Math.min(1, seconds / GROW_SECONDS);
     const s = CELL_PX * layout.scale - 1;
     cells.forEach((cell) => {
       if (!isGrown(cell, progress)) return;
       let alpha = 1;
-      let color = FOLIAGE;
-      if (cell.kind === 'T') color = TRUNK;
+      let color = colors.foliage;
+      if (cell.kind === 'T') color = colors.trunk;
       if (cell.kind === 'S') {
-        color = STAR;
+        color = colors.star;
         if (!still) alpha = 0.85 + 0.15 * Math.sin((seconds / 1.6) * Math.PI * 2);
       }
       if (cell.kind === 'O') {
-        color = ORNAMENTS[(cell.c + cell.r) % ORNAMENTS.length];
+        color = colors.ornaments[(cell.c + cell.r) % colors.ornaments.length];
         if (!still) alpha = 0.35 + 0.65 * twinkle(cell, seconds);
       }
       ctx.globalAlpha = alpha;
@@ -157,10 +166,10 @@ export default function createScene() {
     ctx.globalAlpha = 1;
   };
 
-  const drawSnow = (ctx, line) => {
+  const drawSnow = (ctx, line, snow) => {
     const s = CELL_PX - 1;
     ctx.strokeStyle = line;
-    ctx.fillStyle = SNOW;
+    ctx.fillStyle = snow;
     flakes.forEach((f) => {
       const x = Math.floor((f.c * size.W) / CELL_PX) * CELL_PX;
       const y = Math.floor((f.r * size.H) / CELL_PX) * CELL_PX;
@@ -175,12 +184,13 @@ export default function createScene() {
       layout = treeLayout(W, H);
     },
     frame(ctx, {
-      seconds, dt, still, line,
+      seconds, dt, still, line, css = () => '',
     }) {
-      drawTree(ctx, seconds, still);
+      const colors = treeColors(css);
+      drawTree(ctx, seconds, still, colors);
       if (still) return;
       flakes = flakes.map((f) => stepSnow(f, dt / 1000));
-      drawSnow(ctx, line);
+      drawSnow(ctx, line, colors.snow);
     },
   };
 }
