@@ -1,17 +1,38 @@
 {
-  "version": 1,
   "skills": {
+    "find-skills": {
+      "commit": "1c51a11654c2a8eded1b2ab21f48c76d18795ab2",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
     "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "106acf230014cbb43ca34e6410371321b56ca742f9ee0442e8ec05bf02eb0384"
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "improve-ui": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "computedHash": "7f913010ca7e6b5c224d928d4f2500438d7daacebb25f00e2f4df3bed513d51d",
+      "skillPath": "skills/improve-ui/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "prompt-master": {
+      "commit": "49b3a72469b1e7287d66387004ccfcca90e5968a",
+      "computedHash": "885e1b1e5ce7bcdca56f95fedab1b27bc4b114792833d14035015b7f73ba1af2",
+      "skillPath": "SKILL.md",
+      "source": "nidhinjs/prompt-master",
+      "sourceType": "github"
     },
     "stageshow": {
-      "source": "benjitaylor/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "stageshow/SKILL.md",
-      "computedHash": "e61d752c729645bd4b96fb8dd6e31769aaaf0c4b409fd4bfc7ef8be79af84774"
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
