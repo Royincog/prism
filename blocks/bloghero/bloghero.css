@@ -1,5 +1,9 @@
 /* Bloghero — blog header over a pixel field with an animated pixel Christmas tree */
 
+main > .section.bloghero-container {
+  padding-bottom: 0;
+}
+
 .bloghero-container .bloghero-wrapper {
   max-width: unset;
   padding: 0;

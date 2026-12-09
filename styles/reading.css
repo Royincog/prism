@@ -2,7 +2,12 @@
    Applies to sections marked `.reading` on pages with `Template: blog` (see scripts.js). */
 
 body.blog main .section.reading {
-  padding: calc(var(--cell) * 8) 0 calc(var(--cell) * 12);
+  padding: calc(var(--cell) * 5) 0 calc(var(--cell) * 12);
+}
+
+/* the first element sits at the top of the panel; its own margin would double the gap */
+body.blog main .section.reading .default-content-wrapper > :first-child {
+  margin-top: 0;
 }
 
 body.blog main .section.reading > div {
