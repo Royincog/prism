@@ -21,17 +21,13 @@
   color: var(--ink);
 }
 
-.bloghero .bloghero-field {
+.bloghero .pixel-scene {
   position: absolute;
   inset: 0;
   z-index: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-.bloghero.bloghero-narrow .bloghero-field {
-  opacity: 0.35;
 }
 
 .bloghero .bloghero-copy {

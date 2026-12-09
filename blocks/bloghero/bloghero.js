@@ -1,11 +1,15 @@
 /**
- * Bloghero — blog page header: headline over a pixel field with an animated pixel Christmas tree.
+ * Bloghero — blog page header: headline over a pixel field with an animated pixel scene.
  *
  * Authored markup (all optional): an h1, an h4 subtitle right after it, then any other content.
  * Everything authored is kept in order inside .bloghero-copy; the canvas sits behind it.
+ * The scene is the block variant, e.g. `Bloghero (christmas-tree)`; see scripts/pixel-scenes/.
+ * With no variant it falls back to DEFAULT_SCENE.
  */
 
-import initTreeField from './tree-field.js';
+import mountScene, { sceneNames } from '../../scripts/pixel-scenes/index.js';
+
+const DEFAULT_SCENE = 'christmas-tree';
 
 export default function decorate(block) {
   const copy = document.createElement('div');
@@ -26,8 +30,7 @@ export default function decorate(block) {
     if (next && next.tagName === 'H4') next.classList.add('bloghero-sub');
   }
 
+  const scene = sceneNames().find((name) => block.classList.contains(name)) || DEFAULT_SCENE;
   block.replaceChildren(copy);
-  const teardown = initTreeField(block);
-  requestAnimationFrame(() => block.classList.add('bloghero-ready'));
-  return teardown;
+  mountScene(block, scene);
 }

@@ -143,6 +143,20 @@ function decorateButtons(main) {
 }
 
 /**
+ * Blog pages (metadata `Template: blog`): every section after the first is the reading panel.
+ * It gets the `reading` class: a centred reading column (styles/reading.css) with no cursor
+ * effects (scripts/pixel-trail.js) and no scroll fade-ins (initReveal). The first section is the
+ * header (bloghero) and keeps its animation.
+ * @param {Element} main The main element
+ */
+function markReadingPanel(main) {
+  if (!document.body.classList.contains('blog')) return;
+  main.querySelectorAll(':scope > .section:not(:first-of-type)').forEach((section) => {
+    section.classList.add('reading');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +165,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  markReadingPanel(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -191,7 +206,8 @@ async function loadEager(doc) {
  */
 function initReveal(main) {
   const targets = main.querySelectorAll(
-    ':scope > .section:not(:first-of-type) > div > *, :scope > .section:not(:first-of-type) .cards li',
+    ':scope > .section:not(:first-of-type):not(.reading) > div > *, '
+    + ':scope > .section:not(:first-of-type):not(.reading) .cards li',
   );
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver((entries) => {

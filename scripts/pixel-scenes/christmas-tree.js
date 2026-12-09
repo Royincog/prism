@@ -1,6 +1,9 @@
 /**
- * Pixel Christmas tree data and animation maths. Pure: no DOM, no Math.random,
- * so everything here is deterministic and unit-tested (test/bloghero/tree.test.js).
+ * Scene: christmas-tree — a pixel Christmas tree that grows in cell by cell, then twinkles, with
+ * drifting pixel snow. See scripts/pixel-scenes/index.js for the scene contract.
+ *
+ * The data and maths below are pure (no DOM, no Math.random) so they are unit-tested
+ * (test/pixel-scenes/christmas-tree.test.js). Only the default export touches a canvas context.
  *
  * Bitmap legend: . empty, G foliage, T trunk, S star, O ornament site.
  */
@@ -95,7 +98,6 @@ export function treeLayout(W, H) {
     return {
       stacked,
       scale,
-      narrow: W < treeW1 * scale + CELL_PX * 2,
       x: snap((W - treeW1 * scale) / 2),
       y: Math.max(0, Math.floor((H - treeH - CELL_PX * 2) / CELL_PX) * CELL_PX),
     };
@@ -107,8 +109,78 @@ export function treeLayout(W, H) {
   return {
     stacked,
     scale,
-    narrow: false,
     x: snap(W - treeW1 * scale - CELL_PX * 8),
     y: Math.max(0, Math.floor((H - treeH1 * scale) / 2 / CELL_PX) * CELL_PX),
+  };
+}
+
+const FOLIAGE = '#165823';
+const TRUNK = '#7a4a2b';
+const STAR = '#FF788D';
+const SNOW = '#FFF2F2';
+const ORNAMENTS = ['#FF788D', '#FFDADA', '#FFF2F2'];
+const GROW_SECONDS = 3;
+const SNOW_COUNT = 28;
+
+/** Scene factory: returns { resize({W, H}), frame(ctx, { seconds, dt, still, line }) }. */
+export default function createScene() {
+  const cells = treeCells();
+  let flakes = snowflakes(SNOW_COUNT, Math.random() * 1000);
+  let size = { W: 0, H: 0 };
+  let layout = treeLayout(0, 0);
+
+  const drawTree = (ctx, seconds, still) => {
+    const progress = still ? 1 : Math.min(1, seconds / GROW_SECONDS);
+    const s = CELL_PX * layout.scale - 1;
+    cells.forEach((cell) => {
+      if (!isGrown(cell, progress)) return;
+      let alpha = 1;
+      let color = FOLIAGE;
+      if (cell.kind === 'T') color = TRUNK;
+      if (cell.kind === 'S') {
+        color = STAR;
+        if (!still) alpha = 0.85 + 0.15 * Math.sin((seconds / 1.6) * Math.PI * 2);
+      }
+      if (cell.kind === 'O') {
+        color = ORNAMENTS[(cell.c + cell.r) % ORNAMENTS.length];
+        if (!still) alpha = 0.35 + 0.65 * twinkle(cell, seconds);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(
+        layout.x + cell.c * CELL_PX * layout.scale,
+        layout.y + cell.r * CELL_PX * layout.scale,
+        s,
+        s,
+      );
+    });
+    ctx.globalAlpha = 1;
+  };
+
+  const drawSnow = (ctx, line) => {
+    const s = CELL_PX - 1;
+    ctx.strokeStyle = line;
+    ctx.fillStyle = SNOW;
+    flakes.forEach((f) => {
+      const x = Math.floor((f.c * size.W) / CELL_PX) * CELL_PX;
+      const y = Math.floor((f.r * size.H) / CELL_PX) * CELL_PX;
+      ctx.fillRect(x, y, s, s);
+      ctx.strokeRect(x + 0.5, y + 0.5, s - 1, s - 1);
+    });
+  };
+
+  return {
+    resize({ W, H }) {
+      size = { W, H };
+      layout = treeLayout(W, H);
+    },
+    frame(ctx, {
+      seconds, dt, still, line,
+    }) {
+      drawTree(ctx, seconds, still);
+      if (still) return;
+      flakes = flakes.map((f) => stepSnow(f, dt / 1000));
+      drawSnow(ctx, line);
+    },
   };
 }

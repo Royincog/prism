@@ -11,6 +11,7 @@
  */
 
 @import url('./base.css');
+@import url('./reading.css');
 
 :root {
   /* DESIGN.md tokens — color */
