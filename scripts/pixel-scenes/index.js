@@ -4,7 +4,8 @@
  * `mountScene(block, name)` prepends a canvas to `block`, draws the hairline grid, and runs the
  * named scene on top. The engine owns everything that is the same for every scene: canvas sizing
  * (devicePixelRatio capped at 2), the loop, pausing while off-screen or the tab is hidden,
- * prefers-reduced-motion (one static frame, no loop), and teardown.
+ * teardown. It runs regardless of prefers-reduced-motion, by owner decision (DESIGN.md §6), so
+ * the scene is identical in every browser; `still` is therefore always false.
  *
  * A scene is a module in this folder whose default export is a factory:
  *
@@ -15,8 +16,8 @@
  *     };
  *   }
  *
- * `seconds` is time spent visible, `dt` the last step in ms, `still` is true for the single static
- * frame under reduced motion (paint the finished picture, no motion), `line` is a faint outline
+ * `seconds` is time spent visible, `dt` the last step in ms, `still` is always false (kept for scenes that
+ * want a static mode), `line` is a faint outline
  * colour.
  * Draw in CSS px on the 9px grid. To add a scene, create the file and register it below.
  */
@@ -40,7 +41,6 @@ export default function mountScene(block, name) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
 
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let scene = null;
   let dead = false;
   let W = 0;
@@ -75,12 +75,12 @@ export default function mountScene(block, name) {
     drawGrid();
     if (scene) {
       scene.frame(ctx, {
-        seconds, dt, still: motion.matches, line: lineColor, css,
+        seconds, dt, still: false, line: lineColor, css,
       });
     }
   };
 
-  const running = () => scene && visible && !document.hidden && !motion.matches && !dead;
+  const running = () => scene && visible && !document.hidden && !dead;
 
   const tick = (ts) => {
     raf = 0;
@@ -133,7 +133,6 @@ export default function mountScene(block, name) {
   });
   io.observe(block);
   document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', sync);
   // a stopped scene (still, hidden, off-screen) paints one frame, so a theme flip repaints it too
   const offTheme = onThemeChange(() => { readStyle(); sync(); });
 
@@ -153,7 +152,6 @@ export default function mountScene(block, name) {
     ro.disconnect();
     io.disconnect();
     document.removeEventListener('visibilitychange', sync);
-    motion.removeEventListener('change', sync);
     offTheme();
     canvas.remove();
   };
