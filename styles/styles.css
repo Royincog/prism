@@ -116,19 +116,19 @@
   --hover-blue: #8fa4ff;
   --ink-a45: rgb(255 255 255 / 55%);
   --paper-a86: rgb(51 51 51 / 86%);
-  --px-1: #172774;
-  --px-2: #ff0075;
-  --px-3: #77d970;
-  --px-4: #eee;
 
-  /* navy is ~1.4:1 on #333, so the tree never uses it */
-  --tree-foliage: #77d970;
-  --tree-trunk: #eee;
-  --tree-star: #ff0075;
-  --tree-snow: #eee;
-  --tree-orn-1: #ff0075;
-  --tree-orn-2: #eee;
-  --tree-orn-3: #ff0075;
+  /* Color Hunt neon: blue, hot pink, mint, yellow (all >= 3:1 on #333, low to high luminance) */
+  --px-1: #0079ff;
+  --px-2: #ff0060;
+  --px-3: #00dfa2;
+  --px-4: #f6fa70;
+  --tree-foliage: #00dfa2;
+  --tree-trunk: #f6fa70;
+  --tree-star: #ff0060;
+  --tree-snow: #f6fa70;
+  --tree-orn-1: #ff0060;
+  --tree-orn-2: #f6fa70;
+  --tree-orn-3: #0079ff;
 }
 
 @media (width >= 681px) {
