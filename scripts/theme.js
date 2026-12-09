@@ -93,3 +93,8 @@ export function pixelIconSvg(rows, px) {
     ? `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}"/>` : '')));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rects.join('')}</svg>`;
 }
+
+/** Header mark: the reversed variant keeps the R stem (#165823, ~1.5:1 on #333) visible. */
+export function logoSrc(theme, base = '') {
+  return `${base}/icons/${theme === 'dark' ? 'prism-reversed' : 'prism'}.svg`;
+}

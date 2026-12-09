@@ -1,7 +1,7 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 import {
-  currentTheme, setTheme, onThemeChange, pixelIconSvg, MOON_ROWS, SUN_ROWS,
+  currentTheme, setTheme, onThemeChange, pixelIconSvg, MOON_ROWS, SUN_ROWS, logoSrc,
 } from '../../scripts/theme.js';
 
 // media query match that indicates mobile/tablet width
@@ -123,7 +123,7 @@ export default async function decorate(block) {
   const brandAnchor = navBrand.querySelector('a');
   if (brandAnchor && !brandAnchor.querySelector('img')) {
     const mark = document.createElement('img');
-    mark.src = `${window.hlx.codeBasePath}/icons/prism.svg`;
+    mark.src = logoSrc(currentTheme(), window.hlx.codeBasePath);
     mark.alt = '';
     mark.width = 42;
     mark.height = 42;
@@ -133,6 +133,7 @@ export default async function decorate(block) {
     name.textContent = brandAnchor.textContent.trim();
     brandAnchor.classList.add('brand-link');
     brandAnchor.replaceChildren(mark, name);
+    onThemeChange((theme) => { mark.src = logoSrc(theme, window.hlx.codeBasePath); });
   }
 
   const navSections = nav.querySelector('.nav-sections');
