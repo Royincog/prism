@@ -45,18 +45,26 @@ export default function initTreeField(block) {
   let edgeColor = 'rgb(10 10 10 / 12%)';
   let originX = 0;
   let originY = 0;
+  let scale = 1;
   let t = 0;
   let visible = true;
   let raf = 0;
   let last = 0;
 
   const layout = () => {
-    const treeW = TREE_WIDTH * CELL;
-    const treeH = TREE_HEIGHT * CELL;
+    // below 900px the copy takes the top of the block and the tree stands underneath it
+    const stacked = W < 900;
+    // whole-grid multiples keep the tree on the page grid
+    const share = stacked ? 0.5 : 0.6;
+    scale = Math.max(1, Math.min(4, Math.floor((H * share) / (TREE_HEIGHT * CELL))));
+    const treeW = TREE_WIDTH * CELL * scale;
+    const treeH = TREE_HEIGHT * CELL * scale;
     const narrow = W < treeW + CELL * 2;
-    const left = narrow ? (W - treeW) / 2 : W - treeW - CELL * 6;
+    let left = W - treeW - CELL * 8;
+    if (stacked) left = (W - treeW) / 2;
     originX = Math.max(0, Math.round(left / CELL) * CELL);
-    originY = Math.max(0, Math.floor((H - treeH - CELL * 2) / CELL) * CELL);
+    const top = stacked ? H - treeH - CELL * 2 : (H - treeH) / 2;
+    originY = Math.max(0, Math.floor(top / CELL) * CELL);
     block.classList.toggle('bloghero-narrow', narrow);
   };
 
@@ -71,7 +79,7 @@ export default function initTreeField(block) {
 
   const drawTree = (seconds, still) => {
     const progress = still ? 1 : Math.min(1, seconds / GROW_SECONDS);
-    const s = CELL - 1;
+    const s = CELL * scale - 1;
     cells.forEach((cell) => {
       if (!isGrown(cell, progress)) return;
       let alpha = 1;
@@ -87,7 +95,7 @@ export default function initTreeField(block) {
       }
       ctx.globalAlpha = alpha;
       ctx.fillStyle = color;
-      ctx.fillRect(originX + cell.c * CELL, originY + cell.r * CELL, s, s);
+      ctx.fillRect(originX + cell.c * CELL * scale, originY + cell.r * CELL * scale, s, s);
     });
     ctx.globalAlpha = 1;
   };

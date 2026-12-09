@@ -84,3 +84,10 @@
     max-width: 55%;
   }
 }
+
+@media (width < 900px) {
+  .bloghero {
+    align-items: flex-start;
+    min-height: 640px;
+  }
+}
