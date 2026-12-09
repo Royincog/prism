@@ -396,7 +396,16 @@ export default function initPixelTrail() {
 
   const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
+  // the reading panel of a blog page stays still: no trail, Pac-Man, charge or shockwave over it
+  const calm = (el) => el.closest?.('.reading');
+
   const onMove = (e) => {
+    if (calm(e.target)) {
+      hov = false;
+      pmx = -1;
+      pac.on = false;
+      return;
+    }
     mx = e.clientX;
     my = e.clientY;
     hov = true;
@@ -410,7 +419,7 @@ export default function initPixelTrail() {
   const interactive = (el) => el.closest?.('a, button, input, textarea, select, header');
 
   const onDown = (e) => {
-    if (!interactive(e.target)) {
+    if (!interactive(e.target) && !calm(e.target)) {
       charging = true;
       chT0 = now();
       chx = e.clientX;
@@ -420,7 +429,7 @@ export default function initPixelTrail() {
   };
 
   const onDouble = (e) => {
-    if (!interactive(e.target)) {
+    if (!interactive(e.target) && !calm(e.target)) {
       fireWave(e.clientX, e.clientY, 2.8);
       deposit(e.clientX, e.clientY, 1, BRUSH * 22);
       trail.shake = 2.4;

@@ -14,3 +14,6 @@ helix-importer-ui
 .playwright-mcp
 .mcp.json
 drafts
+.claude/mcp.json
+docs
+test
