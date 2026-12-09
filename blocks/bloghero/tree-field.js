@@ -8,8 +8,7 @@
 import { CELL } from '../../scripts/pixel-trail.js';
 import {
   treeCells,
-  TREE_WIDTH,
-  TREE_HEIGHT,
+  treeLayout,
   isGrown,
   twinkle,
   snowflakes,
@@ -52,20 +51,11 @@ export default function initTreeField(block) {
   let last = 0;
 
   const layout = () => {
-    // below 900px the copy takes the top of the block and the tree stands underneath it
-    const stacked = W < 900;
-    // whole-grid multiples keep the tree on the page grid
-    const share = stacked ? 0.5 : 0.6;
-    scale = Math.max(1, Math.min(4, Math.floor((H * share) / (TREE_HEIGHT * CELL))));
-    const treeW = TREE_WIDTH * CELL * scale;
-    const treeH = TREE_HEIGHT * CELL * scale;
-    const narrow = W < treeW + CELL * 2;
-    let left = W - treeW - CELL * 8;
-    if (stacked) left = (W - treeW) / 2;
-    originX = Math.max(0, Math.round(left / CELL) * CELL);
-    const top = stacked ? H - treeH - CELL * 2 : (H - treeH) / 2;
-    originY = Math.max(0, Math.floor(top / CELL) * CELL);
-    block.classList.toggle('bloghero-narrow', narrow);
+    const l = treeLayout(W, H);
+    scale = l.scale;
+    originX = l.x;
+    originY = l.y;
+    block.classList.toggle('bloghero-narrow', l.narrow);
   };
 
   const drawGrid = () => {

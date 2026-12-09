@@ -49,10 +49,10 @@
 }
 
 .bloghero .bloghero-title {
-  display: inline;
+  display: block;
+  width: fit-content;
   margin: 0;
   background: var(--paper);
-  box-decoration-break: clone;
   font-size: var(--fs-h1);
   font-weight: 400;
   line-height: 0.98;
@@ -74,7 +74,7 @@
   color: var(--muted-label);
 }
 
-.bloghero .bloghero-copy p {
+.bloghero .bloghero-copy > :not(.bloghero-title) {
   width: fit-content;
   background: var(--paper);
 }
@@ -89,5 +89,10 @@
   .bloghero {
     align-items: flex-start;
     min-height: 640px;
+  }
+
+  /* room for the stacked tree (2x scale, 16 rows) plus a gap above it, however much copy there is */
+  .bloghero .bloghero-copy {
+    padding-bottom: calc(var(--cell) * 36);
   }
 }
