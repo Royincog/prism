@@ -15,3 +15,5 @@ helix-importer-ui
 .mcp.json
 drafts
 .claude/mcp.json
+docs
+test
