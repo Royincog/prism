@@ -53,25 +53,27 @@
   color-scheme: light;
 }
 
-.dark {
-  --card: #141414;
+/* :root.dark outranks the later :root rules in styles.css (same file order would lose) */
+:root.dark {
+  --card: #3a3a3a;
   --ring: #fff;
-  --input: #000;
-  --muted: #1c1c1c;
+  --input: #2b2b2b;
+  --muted: #404040;
   --border: rgb(255 255 255 / 16%);
-  --popover: #000;
+  --popover: #2b2b2b;
   --primary: #fff;
-  --sidebar: #141414;
+  --sidebar: #3a3a3a;
   --secondary: #fff;
-  --background: #0a0a0a;
+  --background: #333;
   --foreground: #fff;
   --card-foreground: #fff;
   --muted-foreground: #a3a3a3;
   --popover-foreground: #fff;
   --primary-foreground: #0a0a0a;
-  --surface-elevated: #1c1c1c;
+  --secondary-foreground: #0a0a0a;
+  --surface-elevated: #404040;
   --text-secondary: #d4d4d4;
-  --grid-line: #141414;
+  --grid-line: #444;
 
   color-scheme: dark;
 }
