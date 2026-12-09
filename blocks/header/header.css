@@ -404,4 +404,38 @@ header nav .nav-tools a.button.primary:any-link:hover {
   color: var(--primary-foreground);
 }
 
+/* theme toggle */
+header nav .nav-theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+header nav .nav-theme:hover {
+  background-color: var(--surface-elevated);
+}
+
+header nav .nav-theme:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+header nav .nav-theme svg {
+  width: 18px;
+  height: 18px;
+}
+
+header nav .nav-theme-solo {
+  grid-area: tools;
+}
+
 /* craft redesign — see DESIGN.md */

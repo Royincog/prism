@@ -63,3 +63,33 @@ export function pixelPalette(root = document.documentElement) {
   const style = getComputedStyle(root);
   return readTokens(PX_TOKENS, (n) => style.getPropertyValue(n), LIGHT_PX);
 }
+
+// 8x8 pixel icons for the header toggle ('#' = filled cell)
+export const MOON_ROWS = [
+  '..####..',
+  '.###....',
+  '###.....',
+  '###.....',
+  '###.....',
+  '###.....',
+  '.###....',
+  '..####..',
+];
+export const SUN_ROWS = [
+  '........',
+  '........',
+  '..####..',
+  '..####..',
+  '..####..',
+  '..####..',
+  '........',
+  '........',
+];
+
+/** SVG string of one <rect> per filled cell, `px` SVG units per cell. */
+export function pixelIconSvg(rows, px) {
+  const size = rows.length * px;
+  const rects = rows.flatMap((row, y) => [...row].map((ch, x) => (ch === '#'
+    ? `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}"/>` : '')));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rects.join('')}</svg>`;
+}

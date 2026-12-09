@@ -1,5 +1,8 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import {
+  currentTheme, setTheme, onThemeChange, pixelIconSvg, MOON_ROWS, SUN_ROWS,
+} from '../../scripts/theme.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -169,6 +172,26 @@ export default async function decorate(block) {
   // prevent mobile nav behavior on window resize
   toggleMenu(nav, navSections, isDesktop.matches);
   isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+
+  // theme toggle: pixel moon in light mode (switch to dark), pixel sun in dark mode
+  const themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'nav-theme';
+  themeBtn.setAttribute('aria-label', 'Dark mode');
+  const syncThemeBtn = (theme = currentTheme()) => {
+    themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeBtn.innerHTML = pixelIconSvg(theme === 'dark' ? SUN_ROWS : MOON_ROWS, 2);
+  };
+  syncThemeBtn();
+  themeBtn.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
+  onThemeChange(syncThemeBtn);
+  // authors may omit the tools cell: keep the toggle in the tools grid area either way
+  const navTools = nav.querySelector('.nav-tools');
+  if (navTools) navTools.prepend(themeBtn);
+  else {
+    themeBtn.classList.add('nav-theme-solo');
+    nav.append(themeBtn);
+  }
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
