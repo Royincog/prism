@@ -38,6 +38,31 @@
   letter-spacing: var(--ls-card-title);
 }
 
+/* one accent letter per company, in that company's brand colour (light values meet 3:1 on paper) */
+.steps-title h3[data-company='deloitte'] {
+  --accent: #6e9f1d;
+}
+
+.steps-title h3[data-company='pwc'] {
+  --accent: #db4e18;
+}
+
+.steps-title h3[data-company='ltimindtree'] {
+  --accent: #ff5e4f;
+}
+
+.dark .steps-title h3[data-company='deloitte'] {
+  --accent: #86bc24;
+}
+
+.dark .steps-title h3[data-company='pwc'] {
+  --accent: #e88d14;
+}
+
+.steps-accent {
+  color: var(--accent, inherit);
+}
+
 .steps-period {
   margin-top: 6px;
 
