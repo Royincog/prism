@@ -198,6 +198,11 @@ main .section.intro .default-content-wrapper::after {
     font-size: clamp(32px, 3.4vw, 46px);
   }
 
+  /* the steps need the width: a slimmer rail leaves room for title and body side by side */
+  main > .section.steps-container {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+
   /* "Latest posts" is short enough to stay on one line in its rail */
   main > .section.blog-list-container h2 {
     max-width: none;

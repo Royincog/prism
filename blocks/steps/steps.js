@@ -58,6 +58,7 @@ export default function decorate(block) {
       period.className = 'steps-period';
       period.textContent = periodSource.textContent.trim();
       title.append(period);
+      if (/\b(now|present)\b/i.test(period.textContent)) li.classList.add('steps-current');
     }
 
     li.append(num, title);
