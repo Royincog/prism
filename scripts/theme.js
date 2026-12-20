@@ -125,7 +125,7 @@ export function pixelIconSvg(rows, px) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rects.join('')}</svg>`;
 }
 
-/** Header mark: dark mode uses the neon recolor (stem #00DFA2, bowl #FF0060, core #F6FA70). */
+/** Header mark: the red R reads on both themes; the dark file keeps the swap hook. */
 export function logoSrc(theme, base = '') {
   return `${base}/icons/${theme === 'dark' ? 'prism-dark' : 'prism'}.svg`;
 }

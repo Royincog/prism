@@ -216,19 +216,19 @@ header .nav-brand a.brand-link {
 }
 
 header nav .nav-brand img.brand-mark {
-  /* 14x14 pixel grid at 3px per pixel */
-  width: 42px;
-  height: 42px;
-  image-rendering: pixelated;
+  /* vector R mark, 278:348 aspect */
+  width: 30px;
+  height: 38px;
 }
 
-/* visually hidden, still announced */
+/* site name beside the mark */
 header .nav-brand .brand-name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
