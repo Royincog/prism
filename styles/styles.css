@@ -432,6 +432,11 @@ main > .section:first-of-type {
   padding-top: 0;
 }
 
+/* the page-metadata block leaves an empty section behind; it would add 2x padding of blank space */
+main > .section:empty {
+  display: none;
+}
+
 main > .section > div > p,
 main > .section .default-content-wrapper > p {
   max-width: var(--readw);
