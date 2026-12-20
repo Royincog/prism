@@ -213,6 +213,7 @@ header .nav-brand a.brand-link {
   /* 50px wide tap target around the 42px mark, layout unchanged */
   padding: 0 4px;
   margin: 0 -4px;
+  min-height: 44px;
 }
 
 header nav .nav-brand img.brand-mark {
