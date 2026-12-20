@@ -168,6 +168,14 @@ export default async function decorate(block) {
     </button>`;
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
   nav.prepend(hamburger);
+  // the logo is the home link: on mobile it also closes an open menu
+  if (brandAnchor) {
+    brandAnchor.addEventListener('click', () => {
+      if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') {
+        toggleMenu(nav, navSections, false);
+      }
+    });
+  }
   nav.setAttribute('aria-expanded', 'false');
   // prevent mobile nav behavior on window resize
   toggleMenu(nav, navSections, isDesktop.matches);
