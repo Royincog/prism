@@ -389,3 +389,18 @@ main .section.cta p a:any-link:not(.button) {
     transform: none;
   }
 }
+
+/* phones: calmer vertical rhythm than the desktop 98/126px bands */
+@media (width < 680px) {
+  main .section.editorial {
+    padding-top: calc(var(--cell) * 5);
+    padding-bottom: calc(var(--cell) * 5);
+  }
+
+  main .section.cta a.button:any-link {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

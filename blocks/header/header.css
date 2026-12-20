@@ -30,7 +30,7 @@ header nav[aria-expanded='true'] {
   grid-template:
     'hamburger brand' var(--nav-height)
     'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
+    'tools tools' auto / auto 1fr;
   overflow-y: auto;
   min-height: 100dvh;
   background-color: var(--background-color);
@@ -95,29 +95,36 @@ header nav .nav-sections a:any-link:focus-visible {
   background-color: var(--surface-elevated);
 }
 
-/* hamburger */
+/* hamburger: hairline square, two bars and one pixel of the brand pink; steps into a cross */
 header nav .nav-hamburger {
   grid-area: hamburger;
-  height: 36px;
-  width: 36px;
+  height: 44px;
+  width: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border);
   border-radius: 0;
+  transition: border-color 0.15s linear, background-color 0.15s linear;
 }
 
-header nav .nav-hamburger:hover {
-  background-color: var(--surface-elevated);
+header nav .nav-hamburger:hover,
+header nav[aria-expanded='true'] .nav-hamburger {
+  border-color: var(--foreground);
 }
 
 header nav .nav-hamburger button {
-  height: 22px;
+  width: 100%;
+  height: 100%;
   margin: 0;
   border: 0;
   border-radius: 0;
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: transparent;
-  color: inherit;
+  color: var(--foreground);
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
@@ -126,60 +133,68 @@ header nav .nav-hamburger button {
 
 header nav .nav-hamburger button:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  box-sizing: border-box;
-  display: block;
+header nav .nav-hamburger-icon {
   position: relative;
-  width: 20px;
+  display: block;
+  width: 18px;
+  height: 14px;
+  background: linear-gradient(var(--px-2), var(--px-2)) right bottom / 4px 4px no-repeat;
 }
 
 header nav .nav-hamburger-icon::before,
 header nav .nav-hamburger-icon::after {
   content: '';
   position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
+  left: 0;
   height: 2px;
-  border-radius: 2px;
   background: currentcolor;
 }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
+header nav .nav-hamburger-icon::before {
+  top: 0;
+  width: 18px;
 }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
+header nav .nav-hamburger-icon::after {
   top: 6px;
+  width: 11px;
 }
 
 header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
+  background-size: 0 0;
 }
 
 header nav[aria-expanded='true'] .nav-hamburger-icon::before,
 header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
+  top: 6px;
+  width: 20px;
+  left: -1px;
+}
+
+header nav[aria-expanded='true'] .nav-hamburger-icon::before {
   transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
 }
 
 header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
   transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header nav .nav-hamburger-icon::before,
+  header nav .nav-hamburger-icon::after {
+    transition: transform 0.25s steps(4), top 0.25s steps(4), width 0.25s steps(4), left 0.25s steps(4);
+  }
+
+  header nav .nav-hamburger:hover .nav-hamburger-icon::after {
+    width: 18px;
+  }
+
+  header nav[aria-expanded='true'] .nav-hamburger:hover .nav-hamburger-icon::after {
+    width: 20px;
+  }
 }
 
 @media (width >= 900px) {
@@ -188,6 +203,7 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
     visibility: hidden;
   }
 }
+
 
 /* brand */
 header .nav-brand {
@@ -449,4 +465,144 @@ header nav .nav-theme-solo {
   grid-area: tools;
 }
 
-/* craft redesign — see DESIGN.md */
+/* mobile menu: full-height sheet, display-size rows split by hairlines, one primary action */
+@media (width < 900px) {
+  header nav[aria-expanded='true'] {
+    padding-bottom: 24px;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections {
+    padding: 8px 0 24px;
+    counter-reset: menu-item;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections ul > li {
+    margin: 0;
+    border-top: 1px solid var(--border);
+    counter-increment: menu-item;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections ul > li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  header nav[aria-expanded='true'] .nav-sections li > a:any-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-h2);
+    background: none;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections li > a:any-link::before {
+    content: counter(menu-item, decimal-leading-zero);
+    flex: 0 0 24px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-label);
+    letter-spacing: var(--ls-mono-label);
+    color: var(--muted-foreground);
+  }
+
+  /* one pink pixel marks the row under the finger or focus */
+  header nav[aria-expanded='true'] .nav-sections li > a:any-link::after {
+    content: '';
+    margin-left: auto;
+    width: 10px;
+    height: 10px;
+    background: var(--px-2);
+    opacity: 0;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections li > a:any-link:active::after,
+  header nav[aria-expanded='true'] .nav-sections li > a:any-link:focus-visible::after {
+    opacity: 1;
+  }
+
+  header nav[aria-expanded='true'] .nav-tools {
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  header nav[aria-expanded='true'] .nav-tools > p,
+  header nav[aria-expanded='true'] .nav-tools > .default-content-wrapper,
+  header nav[aria-expanded='true'] .nav-tools .default-content-wrapper > p {
+    flex: 1;
+    display: flex;
+    margin: 0;
+  }
+
+  header nav[aria-expanded='true'] .nav-tools a.button:any-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 55px;
+    padding: 0 36px;
+    margin: 0;
+    font-size: var(--fs-btn);
+    letter-spacing: var(--ls-btn);
+  }
+
+  header nav[aria-expanded='true'] .nav-theme {
+    order: 2;
+    flex: 0 0 55px;
+    width: 55px;
+    height: 55px;
+    border: 1px solid var(--border);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    header nav[aria-expanded='true'] .nav-sections li > a:any-link:hover::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header nav[aria-expanded='true'] .nav-sections li,
+    header nav[aria-expanded='true'] .nav-tools {
+      animation: menu-in 0.6s steps(6) both;
+    }
+
+    header nav[aria-expanded='true'] .nav-sections li:nth-child(2) { animation-delay: 0.06s; }
+    header nav[aria-expanded='true'] .nav-sections li:nth-child(3) { animation-delay: 0.12s; }
+    header nav[aria-expanded='true'] .nav-sections li:nth-child(4) { animation-delay: 0.18s; }
+    header nav[aria-expanded='true'] .nav-tools { animation-delay: 0.24s; }
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* very small phones: tighten the bar so mark, name, theme toggle and action all fit */
+@media (width < 360px) {
+  header nav {
+    gap: 0 8px;
+    padding: 0 12px;
+  }
+
+  header .nav-brand .brand-name {
+    margin-left: 6px;
+    font-size: 16px;
+  }
+
+  header nav .nav-tools {
+    gap: 0;
+  }
+
+  header nav .nav-tools a:any-link {
+    padding: 8px 12px;
+  }
+
+  header nav .nav-theme {
+    width: 40px;
+  }
+}

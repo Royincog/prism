@@ -198,3 +198,31 @@
     scroll-behavior: auto;
   }
 }
+
+/* phones: a lone post fills the row, cards align to the page gutter and size to their content */
+@media (width < 681px) {
+  .blog-list-item:only-child {
+    flex-basis: 100%;
+  }
+
+  .blog-list-link:any-link {
+    min-height: 0;
+    padding: calc(var(--cell) * 1.5) 0;
+  }
+
+  .blog-list-item + .blog-list-item .blog-list-link:any-link {
+    padding-inline: calc(var(--cell) * 1.5);
+  }
+
+  .blog-list-link h3 {
+    font-size: 24px;
+  }
+
+  .blog-list-desc {
+    max-width: none;
+  }
+
+  .blog-list-cta {
+    margin-top: 0;
+  }
+}

@@ -262,6 +262,80 @@
   }
 }
 
+/* phones and tablets: no justified or right-aligned prose, tidy skill grid, equal-width stacked buttons */
+@media (width < 900px) {
+  /* compact bar: headline sized to the screen, copy tucked under it */
+  .hero .hero-grid {
+    gap: calc(var(--cell) * 1.1);
+    padding: calc(var(--cell) * 1.25) 0 calc(var(--cell) * 1.75);
+  }
+
+  .hero .hero-grid h1 {
+    font-size: clamp(30px, 9.3vw, 64px);
+    line-height: 0.9;
+  }
+
+  .hero .hero-col {
+    gap: calc(var(--cell) * 0.75);
+  }
+
+  /* the hairline under the bar becomes a stepped pixel strip, pink running into green */
+  .hero .hero-head::after {
+    bottom: -6px;
+    height: 6px;
+    background: linear-gradient(to right, var(--px-2) 0 70%, var(--px-1) 70% 100%);
+    mask: repeating-linear-gradient(to right, #000 0 6px, transparent 6px 8px);
+  }
+
+  .hero .hero-tagline {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  /* one pink pixel leads the tagline, like the eyebrow glyphs further down */
+  .hero .hero-tagline::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin-bottom: 10px;
+    background: var(--px-2);
+    box-shadow: 12px 0 var(--px-1);
+  }
+
+  .hero .hero-tagline .hero-tl {
+    text-align: left;
+    text-align-last: left;
+  }
+
+  .hero .hero-foot > p:not(.hero-eyebrow) {
+    max-width: 36ch;
+    margin: 0;
+    text-align: left;
+    color: var(--muted-foreground);
+  }
+
+  .hero .hero-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 14px 16px;
+  }
+
+  .hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero .hero-action a:any-link {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
 /* load animation — plays unless the visitor prefers reduced motion (the pixel field itself always runs) */
 .hero.hero-ready .hero-ln > span {
   animation: hero-line var(--dur-hero) steps(6) calc(0.1s + var(--i, 0) * 0.11s) both;
