@@ -68,7 +68,7 @@
 }
 
 .cards .cards-card-body a:any-link:hover {
-  color: var(--hover-blue);
+  color: var(--ink);
 }
 
 .cards .cards-card-image {

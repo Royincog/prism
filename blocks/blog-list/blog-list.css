@@ -20,7 +20,8 @@
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--dur-ui), border-color var(--dur-ui), color var(--dur-ui);
+  transition: background-color var(--dur-ui), border-color var(--dur-ui), color var(--dur-ui),
+    transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .blog-list-arrow:disabled {
@@ -30,9 +31,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blog-list-arrow:not(:disabled):hover {
-    border-color: var(--hover-blue);
-    background-color: var(--hover-blue);
+    border-color: var(--ink);
+    background-color: var(--ink);
     color: var(--paper);
+  }
+
+  .blog-list-arrow:not(:disabled):active {
+    transform: scale(0.94);
   }
 }
 

@@ -396,12 +396,22 @@ header nav .nav-tools a.button.primary:any-link {
   font-weight: 400;
   background-color: var(--primary);
   color: var(--primary-foreground);
+  transition: background-color var(--dur-ui), transform var(--dur-ui) var(--ease-out-expo),
+    box-shadow var(--dur-ui) var(--ease-out-expo);
 }
 
 header nav .nav-tools a.button:any-link:hover,
 header nav .nav-tools a.button.primary:any-link:hover {
   background-color: var(--primary-hover);
   color: var(--primary-foreground);
+  box-shadow: 3px 3px 0 var(--px-2);
+  transform: translate(-2px, -2px);
+}
+
+header nav .nav-tools a.button:any-link:active,
+header nav .nav-tools a.button.primary:any-link:active {
+  box-shadow: none;
+  transform: none;
 }
 
 /* theme toggle */

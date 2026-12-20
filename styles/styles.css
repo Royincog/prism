@@ -21,7 +21,6 @@
   --muted-label: #8b8b8b;
   --line: rgb(10 10 10 / 12%);
   --line-2: rgb(10 10 10 / 6%);
-  --hover-blue: #3b5bd9;
   --red: #e0492a;
   --neon: #d8ff00;
   --ink-a45: rgb(10 10 10 / 45%);
@@ -89,7 +88,7 @@
   --dark-color: var(--surface-elevated);
   --text-color: var(--ink);
   --link-color: var(--ink);
-  --link-hover-color: var(--hover-blue);
+  --link-hover-color: var(--ink);
   --body-font-family: var(--font-sans);
   --heading-font-family: var(--font-sans);
 
@@ -113,7 +112,6 @@
   --ink-2: #d4d4d4;
   --line: rgb(255 255 255 / 16%);
   --line-2: rgb(255 255 255 / 8%);
-  --hover-blue: #8fa4ff;
   --ink-a45: rgb(255 255 255 / 55%);
   --paper-a86: rgb(51 51 51 / 86%);
 
@@ -293,7 +291,8 @@ button.button {
   font-weight: 400;
   letter-spacing: var(--ls-btn);
   line-height: 1.5;
-  transition: background-color var(--dur-ui), border-color var(--dur-ui), transform var(--dur-ui);
+  transition: background-color var(--dur-ui), border-color var(--dur-ui), color var(--dur-ui),
+    transform var(--dur-ui) var(--ease-out-expo), box-shadow var(--dur-ui) var(--ease-out-expo);
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
@@ -318,10 +317,15 @@ a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--hover-blue);
-  background-color: var(--hover-blue);
-  color: var(--paper);
-  transform: translateY(-2px);
+  background-color: var(--ink-2);
+  box-shadow: 4px 4px 0 var(--px-2);
+  transform: translate(-2px, -2px);
+}
+
+a.button.primary:active,
+button.button.primary:active {
+  box-shadow: none;
+  transform: none;
 }
 
 a.button.primary[aria-disabled="true"],
@@ -346,9 +350,15 @@ a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--hover-blue);
-  background-color: transparent;
-  color: var(--hover-blue);
+  background-color: var(--line-2);
+  box-shadow: 4px 4px 0 var(--px-2);
+  transform: translate(-2px, -2px);
+}
+
+a.button.secondary:active,
+button.button.secondary:active {
+  box-shadow: none;
+  transform: none;
 }
 
 a.button.secondary[aria-disabled="true"],

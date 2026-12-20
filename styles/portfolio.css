@@ -23,9 +23,17 @@ a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--hover-blue);
-  background-color: var(--hover-blue);
-  color: var(--paper);
+  background-color: var(--ink-2);
+  box-shadow: 4px 4px 0 var(--px-2);
+  transform: translate(-2px, -2px);
+}
+
+a.button.primary:active,
+button.button.primary:active,
+a.button.accent:active,
+button.button.accent:active {
+  box-shadow: none;
+  transform: none;
 }
 
 a:any-link:focus-visible,
@@ -257,12 +265,6 @@ main .section.cta p a:any-link:not(.button) {
 @media (hover: none) {
   main .section.cta p a:any-link:not(.button) {
     background-size: 100% 1px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  a.button.primary:hover {
-    transform: translateY(-2px);
   }
 }
 

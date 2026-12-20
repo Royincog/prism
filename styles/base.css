@@ -48,7 +48,7 @@
   --sidebar-primary-foreground: #fff;
   --surface-elevated: #ececec;
   --text-secondary: #2a2a2a;
-  --primary-hover: #3b5bd9;
+  --primary-hover: #2a2a2a;
 
   color-scheme: light;
 }
@@ -74,7 +74,7 @@
   --surface-elevated: #404040;
   --text-secondary: #d4d4d4;
   --grid-line: #444;
-  --primary-hover: #8fa4ff;
+  --primary-hover: #d4d4d4;
 
   color-scheme: dark;
 }

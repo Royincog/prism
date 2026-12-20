@@ -216,7 +216,7 @@
   letter-spacing: var(--ls-btn);
   text-decoration: none;
   transition: background-color var(--dur-ui), border-color var(--dur-ui), color var(--dur-ui),
-    transform var(--dur-ui);
+    transform var(--dur-ui) var(--ease-out-expo), box-shadow var(--dur-ui) var(--ease-out-expo);
 }
 
 .hero .hero-action-primary a:any-link {
@@ -226,10 +226,18 @@
 
 .hero .hero-action a:any-link:hover,
 .hero .hero-action a:any-link:focus-visible {
-  border-color: var(--hover-blue);
-  background: var(--hover-blue);
-  color: var(--paper);
-  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--px-2);
+  transform: translate(-2px, -2px);
+}
+
+.hero .hero-action-primary a:any-link:hover,
+.hero .hero-action-primary a:any-link:focus-visible {
+  background: var(--ink-2);
+}
+
+.hero .hero-action a:any-link:active {
+  box-shadow: none;
+  transform: none;
 }
 
 @media (width >= 900px) {
