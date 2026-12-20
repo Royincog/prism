@@ -173,8 +173,20 @@
   text-transform: uppercase;
 }
 
+.hero .hero-skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .hero .hero-skills .icon {
-  display: none;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+.hero .hero-skills .icon img {
+  image-rendering: pixelated;
 }
 
 .hero .hero-actions {

@@ -106,7 +106,7 @@
   --nav-height: 56px;
 }
 
-/* dark mode: opt-in via the header toggle (scripts/theme.js); never follows the OS */
+/* dark mode: follows the browser by default, the header toggle overrides it (scripts/theme.js) */
 :root.dark {
   --paper: #333;
   --ink: #f5f5f5;

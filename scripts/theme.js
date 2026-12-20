@@ -1,6 +1,8 @@
 /*
- * Light/dark preference. Light is the default; the OS setting is never read.
- * The choice lives in localStorage and is mirrored as a `dark` class on <html>.
+ * Light/dark preference. The default follows the browser/OS (`prefers-color-scheme`) and
+ * keeps following it live until the visitor uses the header toggle; that choice is then
+ * saved in localStorage ('light' or 'dark') and wins over the OS.
+ * The result is mirrored as a `dark` class on <html>.
  * `setTheme` fires a `themechange` event on window so canvases can repaint.
  */
 
@@ -23,6 +25,25 @@ export function readStoredTheme(storage) {
   }
 }
 
+/** The visitor's saved choice: 'dark', 'light', or null when they have not picked one. */
+export function readStoredChoice(storage) {
+  try {
+    const value = (storage || window.localStorage).getItem(THEME_KEY);
+    return value === 'dark' || value === 'light' ? value : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** The browser/OS preference, or 'light' when it cannot be read. */
+export function systemTheme(win = window) {
+  try {
+    return win.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } catch (e) {
+    return 'light';
+  }
+}
+
 export function currentTheme(root = document.documentElement) {
   return root.classList.contains('dark') ? 'dark' : 'light';
 }
@@ -34,8 +55,7 @@ export function setTheme(theme, opts = {}) {
   root.classList.toggle('dark', next === 'dark');
   try {
     const storage = opts.storage || window.localStorage;
-    if (next === 'dark') storage.setItem(THEME_KEY, 'dark');
-    else storage.removeItem(THEME_KEY);
+    storage.setItem(THEME_KEY, next);
   } catch (e) {
     // storage blocked: the theme still applies for this session
   }
@@ -44,8 +64,19 @@ export function setTheme(theme, opts = {}) {
 }
 
 export function initTheme() {
-  const theme = readStoredTheme();
+  const theme = readStoredChoice() || systemTheme();
   document.documentElement.classList.toggle('dark', theme === 'dark');
+  try {
+    // follow the browser live, but only while the visitor has not chosen a theme themselves
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (readStoredChoice()) return;
+      const next = e.matches ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', next === 'dark');
+      window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: { theme: next } }));
+    });
+  } catch (err) {
+    // no matchMedia: the theme stays as resolved above
+  }
   return theme;
 }
 
