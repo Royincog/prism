@@ -159,12 +159,17 @@ function markReadingPanel(main) {
 
 /**
  * Stable anchors for the header links, whatever the authored headings say:
- * the editorial section ("Where I come from") is `#about`, the cta section is `#contact`.
+ * blog list is `#writing`, editorial is `#about`, steps is `#experience`, cta is `#contact`.
  * @param {Element} main The main element
  */
 function markAnchors(main) {
-  [['editorial', 'about'], ['cta', 'contact']].forEach(([style, id]) => {
-    const section = main.querySelector(`:scope > .section.${style}`);
+  [
+    ['.blog-list-container', 'writing'],
+    ['.editorial', 'about'],
+    ['.steps-container', 'experience'],
+    ['.cta', 'contact'],
+  ].forEach(([selector, id]) => {
+    const section = main.querySelector(`:scope > .section${selector}`);
     if (section && !section.id && !main.querySelector(`#${id}`)) section.id = id;
   });
 }
@@ -178,9 +183,9 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
-  markAnchors(main);
   markReadingPanel(main);
   decorateBlocks(main);
+  markAnchors(main);
   decorateButtons(main);
 }
 

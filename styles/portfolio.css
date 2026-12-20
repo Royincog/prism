@@ -197,6 +197,12 @@ main .section.intro .default-content-wrapper::after {
     max-width: 9ch;
     font-size: clamp(32px, 3.4vw, 46px);
   }
+
+  /* "Latest posts" is short enough to stay on one line in its rail */
+  main > .section.blog-list-container h2 {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 /* header anchors land below the sticky nav and glide there */
@@ -216,10 +222,31 @@ main .section.editorial {
   padding-bottom: var(--section-pad-y-ed);
 }
 
+/* editorial copy: a real measure (about 60 characters), a lead paragraph, roomier leading */
+main .section.editorial .default-content-wrapper > p:not(:has(+ h2)) {
+  max-width: 60ch;
+  margin: 0 0 1.2em;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.65;
+}
+
+main .section.editorial .default-content-wrapper > h2 + p {
+  font-size: clamp(19px, 1.9vw, 24px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+@media (width < 900px) {
+  main .section.editorial .default-content-wrapper > h2 + p {
+    margin-top: calc(var(--cell) * 1.5);
+  }
+}
+
 @media (width >= 900px) {
   main .section.editorial .default-content-wrapper {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: calc(var(--cell) * 4);
   }
 
