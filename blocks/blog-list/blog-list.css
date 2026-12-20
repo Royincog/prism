@@ -85,6 +85,7 @@
 }
 
 .blog-list-link:any-link {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--cell);
@@ -98,6 +99,17 @@
 
 .blog-list-link:any-link:hover {
   color: var(--ink);
+}
+
+/* hover mark: a pixel bar along the top edge, the same pink and green as the hero field */
+.blog-list-link::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(to right, var(--px-2) 0 70%, var(--px-1) 70% 100%);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .blog-list-meta,
@@ -149,8 +161,18 @@
 
 /* the CTA is always visible on touch; hover devices get a stepped reveal */
 @media (hover: hover) and (pointer: fine) {
-  .blog-list-link:hover {
-    background-color: var(--surface-soft, #fafafa);
+  .blog-list-link:hover,
+  .blog-list-link:focus-visible {
+    background-color: var(--line-2);
+  }
+
+  .blog-list-link::before {
+    transition: transform var(--dur-slow) steps(6);
+  }
+
+  .blog-list-link:hover::before,
+  .blog-list-link:focus-visible::before {
+    transform: scaleX(1);
   }
 
   .blog-list-cta {
