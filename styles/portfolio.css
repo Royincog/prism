@@ -199,6 +199,17 @@ main .section.intro .default-content-wrapper::after {
   }
 }
 
+/* header anchors land below the sticky nav and glide there */
+main .section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* section style: editorial — label and heading left, copy right */
 main .section.editorial {
   padding-top: var(--section-pad-y-ed);
