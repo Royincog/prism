@@ -49,6 +49,10 @@ main > .section.bloghero-container {
 }
 
 .bloghero .bloghero-title {
+  --title-corner-length: clamp(18px, 2vw, 27px);
+  --title-corner-offset: clamp(9px, 1vw, 14px);
+
+  position: relative;
   display: block;
   width: fit-content;
   margin: 0;
@@ -60,10 +64,56 @@ main > .section.bloghero-container {
   text-transform: uppercase;
 }
 
+/* Opposite corners mark the title on the drawing grid. */
+.bloghero .bloghero-title::before,
+.bloghero .bloghero-title::after {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--title-corner-length);
+  block-size: var(--title-corner-length);
+  content: '';
+  pointer-events: none;
+}
+
+.bloghero .bloghero-title::before {
+  inset-block-start: calc(-1 * var(--title-corner-offset));
+  inset-inline-start: calc(-1 * var(--title-corner-offset));
+  border-block-start: 1px solid;
+  border-inline-start: 1px solid;
+  color: color-mix(in srgb, var(--tree-foliage) 42%, transparent);
+}
+
+.bloghero .bloghero-title::after {
+  inset-block-end: calc(-1 * var(--title-corner-offset));
+  inset-inline-end: calc(-1 * var(--title-corner-offset));
+  border-block-end: 1px solid;
+  border-inline-end: 1px solid;
+  color: color-mix(in srgb, var(--tree-star) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bloghero .bloghero-title::before,
+  .bloghero .bloghero-title::after {
+    animation: bloghero-corner-grow var(--dur-hero) var(--step-reveal) backwards;
+  }
+
+  .bloghero .bloghero-title::after {
+    animation-delay: var(--dur-fast);
+  }
+}
+
+@keyframes bloghero-corner-grow {
+  from {
+    inline-size: 3px;
+    block-size: 3px;
+    border-width: 3px;
+  }
+}
+
 .bloghero .bloghero-sub {
   display: block;
   width: fit-content;
-  margin: calc(var(--cell) * 2) 0 0;
+  margin: calc(var(--grid-cell) * 2) 0 0;
   background: var(--paper);
   font-family: var(--font-mono);
   font-size: var(--fs-mono-label);
@@ -88,11 +138,11 @@ main > .section.bloghero-container {
 @media (width < 900px) {
   .bloghero {
     align-items: flex-start;
-    min-height: 640px;
+    min-height: 0;
   }
 
-  /* room for the stacked tree (2x scale, 16 rows) plus a gap above it, however much copy there is */
+  /* The stacked tree uses 16 rows at 2x, with two grid cells below and four above. */
   .bloghero .bloghero-copy {
-    padding-bottom: calc(var(--cell) * 36);
+    padding-bottom: calc(var(--grid-cell) * 38);
   }
 }
